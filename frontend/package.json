@@ -1,5 +1,5 @@
 {
-  "name": "tandatepat",
+  "name": "ptlsv-space",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,11 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ikon": "node scripts/ekspor-ikon.mjs"
   },
   "devDependencies": {
+    "puppeteer-core": "^25.19.0",
     "vite": "^8.3.8",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.0"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^5.3.0"
   }
 }

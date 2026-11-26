@@ -4,8 +4,10 @@
  *   #/modul/M3/2   → membuka bagian ke-2
  * Jenis bagian: materi | contoh | latihan | kuis
  */
+import { planet } from '../components/planet.js';
 import { contohBerpasangan } from '../components/contohBerpasangan.js';
 import { soalCerita } from '../components/soalCerita.js';
+import { sungiBerkata, maskot } from '../components/maskot.js';
 import { latihan } from '../components/latihan.js';
 import { ambilPengaturanKelas } from '../pengaturan.js';
 import { langkahDemiLangkah } from '../components/langkahDemiLangkah.js';
@@ -15,7 +17,9 @@ import { statusAwal } from '../engine/adaptif.js';
 import { langkahPenyelesaian } from '../engine/penyelesai.js';
 import { DAFTAR_MODUL } from '../modul.js';
 import { ambilProgres, catatPercobaan, simpanProgres } from '../penyimpanan.js';
+import { aturKonteks, aturSoalAktif } from '../pendamping/konteks.js';
 import { kuesionerLeppink, skalaPaas } from '../components/skalaBeban.js';
+import { bawaPulang, kartuMle } from '../components/mediasi.js';
 
 const IKON_BAGIAN = { materi: '📘', contoh: '🧩', pasangan: '⚖️', contohCerita: '📖', latihan: '✏️', kuis: '✅' };
 
@@ -51,7 +55,7 @@ export function modul(id, indeksTeks) {
   Promise.all([muatKonten(id), ambilProgres(id)]).then(([konten, progres]) => {
     if (!konten) {
       wadah.replaceChildren(kembali('#/', 'Beranda'), el('h1', {}, `${info.id} · ${info.judul}`),
-        el('div', { class: 'kartu' }, 'Materi modul ini sedang disiapkan.'));
+        sungiBerkata({ ekspresi: 'mikir', ukuran: 64 }, el('p', {}, 'Materi modul ini sedang disiapkan. Tunggu ya!')));
       return;
     }
     if (progres.total !== konten.bagian.length) {
@@ -71,13 +75,20 @@ function ringkasan(konten, progres) {
   const modulBerikut = DAFTAR_MODUL[indeksModul + 1];
   return [
     kembali('#/', 'Beranda'),
-    el('h1', {}, `${konten.id} · ${konten.judul}`),
-    el('p', { class: 'redup' }, konten.tujuan),
+    el('div', { class: 'kepala-modul' },
+      planet(konten.id, { ukuran: 60 }),
+      el('div', {},
+        el('p', { class: 'kepala-modul-label' }, `Modul ${konten.id} · ${progres.selesai.length} dari ${konten.bagian.length} bagian`),
+        el('h1', {}, konten.judul))),
+    el('span', { class: 'bilah bilah-modul', role: 'progressbar', 'aria-label': 'Kemajuan modul', 'aria-valuenow': String(Math.round((progres.selesai.length / konten.bagian.length) * 100)), 'aria-valuemin': '0', 'aria-valuemax': '100' },
+      el('span', { class: 'bilah-isi', style: `width:${(progres.selesai.length / konten.bagian.length) * 100}%` })),
+    kartuMle(konten),
     el('ol', { class: 'daftar-bagian' },
       ...konten.bagian.map((b, i) => {
         const selesai = progres.selesai.includes(i);
+        const kelas = ['bagian', selesai && 'selesai', i === berikut && 'di-sini'].filter(Boolean).join(' ');
         return el('li', {},
-          el('a', { href: `#/modul/${konten.id}/${i}`, class: selesai ? 'bagian selesai' : 'bagian' },
+          el('a', { href: `#/modul/${konten.id}/${i}`, class: kelas },
             el('span', { class: 'bagian-ikon', 'aria-hidden': 'true' }, IKON_BAGIAN[b.jenis]),
             el('span', { class: 'bagian-judul' }, b.judul),
             el('span', { class: 'bagian-status' }, selesai ? '✔' : '')));
@@ -96,6 +107,7 @@ function halamanBagian(konten, indeks, progres) {
   const akhir = el('div', { class: 'bagian-akhir', hidden: true });
 
   let sudahSkala = false;
+  let sudahRefleksi = false;
   const selesai = async () => {
     await tandaiSelesai(konten.id, indeks, total);
     const berikut = indeks + 1 < total ? `#/modul/${konten.id}/${indeks + 1}` : `#/modul/${konten.id}`;
@@ -104,16 +116,21 @@ function halamanBagian(konten, indeks, progres) {
     akhir.hidden = false;
 
     // Instrumen beban kognitif (hanya bila diaktifkan guru, sekali per kunjungan)
+    // Urutan di akhir bagian: Paas (tentang aktivitas tadi) → RMT "Bawa pulang" + jurnal (akhir modul) → Leppink
     const antrean = [];
     const { skalaBeban } = await ambilPengaturanKelas();
-    if (skalaBeban && !sudahSkala) {
-      sudahSkala = true;
-      if (bagian.jenis === 'latihan' || bagian.jenis === 'kuis') {
-        antrean.push((lanjut) => skalaPaas({ aktivitas: `${konten.id}/${indeks}`, onSelesai: lanjut }));
-      }
-      if (konten.leppink && indeks === total - 1) {
-        antrean.push((lanjut) => kuesionerLeppink({ aktivitas: konten.id, onSelesai: lanjut }));
-      }
+    const ukurBeban = skalaBeban && !sudahSkala;
+    sudahSkala ||= skalaBeban;
+    const akhirModul = indeks === total - 1;
+    if (ukurBeban && (bagian.jenis === 'latihan' || bagian.jenis === 'kuis')) {
+      antrean.push((lanjut) => skalaPaas({ aktivitas: `${konten.id}/${indeks}`, onSelesai: lanjut }));
+    }
+    if (akhirModul && konten.rmt && !sudahRefleksi) {
+      sudahRefleksi = true;
+      antrean.push((lanjut) => bawaPulang({ konten, onSelesai: lanjut }));
+    }
+    if (ukurBeban && konten.leppink && akhirModul) {
+      antrean.push((lanjut) => kuesionerLeppink({ aktivitas: konten.id, onSelesai: lanjut }));
     }
     const jalan = () => {
       const buat = antrean.shift();
@@ -122,6 +139,9 @@ function halamanBagian(konten, indeks, progres) {
     };
     jalan();
   };
+
+  // Konteks untuk Tanya Sungi
+  aturKonteks({ modul: konten.id, judul: konten.judul, bagian: bagian.judul, kuis: bagian.jenis === 'kuis' });
 
   const pemutar = {
     materi: () => pemutarMateri(bagian, selesai),
@@ -194,6 +214,7 @@ async function setelahContoh(bagian, wadahPrompt, onSelesai) {
 
 function pemutarContoh(bagian, onSelesai) {
   const langkah = bagian.langkah ?? langkahPenyelesaian(bagian.soal);
+  aturSoalAktif({ soal: bagian.soal, langkah }, { sudahSelesai: true }); // contoh: boleh dijelaskan Sungi
   const wadahPrompt = el('div', {});
   const isi = [];
   if (bagian.pengantar) isi.push(el('p', {}, ...teksCampur(bagian.pengantar)));
@@ -276,6 +297,7 @@ function pemutarKuis(konten, indeks, bagian, onSelesai) {
     await simpanProgres(konten.id, p);
 
     const isi = [el('div', { class: 'kartu skor' },
+      maskot({ ekspresi: skor >= (ambang ?? 0.75) ? 'hore' : 'semangat', ukuran: 80 }),
       el('p', { class: 'skor-angka' }, `${benar} / ${daftarButir.length}`),
       el('p', {}, skor === 1 ? 'Sempurna! 🎉' : skor >= (ambang ?? 0.75) ? 'Bagus! 🙂' : 'Tidak apa-apa, kita perkuat dulu ya.'))];
 

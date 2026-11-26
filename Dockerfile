@@ -1,6 +1,6 @@
 # Satu image berisi aplikasi web (hasil build Vite) + server FastAPI (Opsi A, dokumen 10).
-#   docker build -t tandatepat .
-#   docker run -p 8000:8000 -e SECRET_KEY=... -v tandatepat-data:/data tandatepat
+#   docker build -t ptlsv-space .
+#   docker run -p 8000:8000 -e SECRET_KEY=... -v ptlsv-space-data:/data ptlsv-space
 
 # ---- Tahap 1: build frontend (JavaScript)
 FROM node:22-alpine AS web

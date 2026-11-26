@@ -2,6 +2,12 @@
   "id": "M0",
   "judul": "Siap-Siap",
   "tujuan": "Mengecek operasi bilangan bulat dan persamaan linear satu variabel sebelum belajar pertidaksamaan.",
+  "rmt": {
+    "makna": "Suhu di bawah nol, utang, dan kedalaman laut memakai bilangan negatif. Hitungan bilangan bulat inilah alat utama untuk semua modul berikutnya.",
+    "alat": ["garis bilangan", "bilangan negatif", "persamaan linear"],
+    "transendensi": "Pada garis bilangan, makin ke kiri makin kecil — berlaku untuk bilangan berapa pun, termasuk −100 dan −1.000. Karena itu −5 < −2, walaupun 5 > 2.",
+    "refleksi": "Hitungan bilangan negatif mana yang paling perlu kamu ingat?"
+  },
   "bagian": [
     {
       "jenis": "kuis",

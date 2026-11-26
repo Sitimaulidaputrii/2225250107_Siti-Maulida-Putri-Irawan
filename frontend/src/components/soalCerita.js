@@ -16,6 +16,7 @@ import { tampilMatematika } from '../ui/matematika.js';
 import { barisLangkah } from './langkahDemiLangkah.js';
 import { papanTanda } from './papanTanda.js';
 import { daftarkanButir, teksCampur } from './soal.js';
+import { buatUmpan } from './umpan.js';
 
 const TAHAP = ['Tandai', 'Misalkan', 'Model', 'Selesaikan', 'Tafsirkan'];
 const MAKS = 2;
@@ -76,9 +77,7 @@ export function soalCerita(item, onSelesai = () => {}, { contoh = false } = {}) 
   }
 
   function umpan(benar, pesan) {
-    return el('div', { class: benar ? 'umpan umpan-benar' : 'umpan umpan-cek', role: 'status' },
-      el('p', { class: 'umpan-judul' }, benar ? 'Tepat! 🙂' : 'Belum tepat'),
-      pesan ? el('p', {}, ...teksCampur(pesan)) : null);
+    return buatUmpan({ benar, isi: [pesan ? el('p', {}, ...teksCampur(pesan)) : null] });
   }
 
   function tambahRingkasan(label, ...isi) {

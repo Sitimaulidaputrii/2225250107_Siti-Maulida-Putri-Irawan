@@ -38,7 +38,7 @@ Dasbor Guru (rute terpisah /guru)
 ### W1 — Beranda
 ```
 ┌──────────────────────────────┐
-│ TandaTepat          (?)  (⚙) │
+│ PtLSV Space         (?)  (⚙) │
 ├──────────────────────────────┤
 │ Halo, Nadia 👋               │
 │ Lanjutkan: M4 Kali & Bagi    │
@@ -177,23 +177,67 @@ Nada umpan balik: positif, spesifik, tanpa kata "SALAH" berukuran besar, tanpa s
 └───────────────────────────────────────────────────────────┘
 ```
 
-## 6.4 Panduan Gaya Visual
+## 6.4 Panduan Gaya Visual (tema biru pastel)
 
 | Elemen | Ketentuan |
 |--------|-----------|
-| Huruf antarmuka | Sans-serif sistem (mis. `system-ui`, Roboto/Inter) 16 px dasar, ≥ 20 px untuk baris aljabar |
-| Huruf matematika | Tampilkan dengan KaTeX (ringan, dapat *offline*) atau HTML + Unicode untuk ekspresi sederhana |
-| Warna dasar | Latar putih/abu sangat muda; teks abu gelap `#1F2937` |
-| Warna primer (tombol) | Biru tua `#1D4ED8` |
-| Suku x | Biru `#2563EB` |
-| Konstanta | Abu `#4B5563` |
-| **Tanda dibalik** | Oranye `#C2410C` + ikon ⇄ (tidak hanya warna, demi siswa buta warna) |
-| Benar / Perlu dicek | Hijau `#15803D` / Kuning tua `#A16207` (hindari merah besar) |
+| Huruf antarmuka | **Nunito** (bulat, ramah, mudah dibaca), disimpan di dalam aplikasi agar tetap tampil *offline*; 17 px dasar, ≥ 20 px untuk baris aljabar |
+| Huruf matematika | HTML + Unicode dengan warna bermakna (komponen `tampilMatematika`) |
+| Warna latar | Biru pastel `#DBE9FC` bergradasi ke ungu muda, dengan hiasan luar angkasa statis yang samar (bintang kecil, satu planet, satu bulan) di tepi layar dan di belakang kartu; hiasan hanya memakai warna yang lebih terang dari latar agar kontras teks tidak turun. Kartu putih bersudut membulat (18 px) dengan bayangan lembut |
+| Permukaan sekunder | Biru pastel `#E6F0FF` (panel rumus, cek substitusi) |
+| Teks | Biru gelap `#1D2940`; teks pendukung `#4E5D78` (kontras ≥ 4,5 : 1 di semua latar) |
+| Warna primer (tombol) | Biru `#2A5CC2` dengan teks putih; tombol berbentuk kapsul |
+| Suku x | Biru `#1D5AD8` |
+| Konstanta | Abu kebiruan `#4E5D78` |
+| **Tanda dibalik** | Oranye `#B13A09` + ikon ⇄ (tidak hanya warna, demi siswa buta warna) |
+| Benar / Perlu dicek | Hijau `#13733A` / Kuning tua `#8F5400` (hindari merah besar) |
 | Stabilo | Kuning `#FDE68A` |
+| Planet modul | Setiap modul punya "planet" pastel sendiri (M0 kuning, M1 merah muda, M2 mint, M3 biru, M4 jingga muda, M5 ungu muda, M6 toska) yang dihubungkan garis rute putus-putus di beranda. Warna ini **hanya penanda navigasi** (beranda, ringkasan modul, Progresku) dan **tidak dipakai di layar materi/latihan**, sehingga tidak bertabrakan dengan warna bermakna matematika. Teks di atas planet selalu biru gelap (kontras ≥ 7 : 1) |
+| Kartu "Lanjutkan perjalananmu" | Satu-satunya kartu berwarna penuh (gradasi biru → ungu, teks putih, kontras ≥ 4,5 : 1) agar langkah berikutnya paling mudah ditemukan; modul berikutnya ditandai 🚀 di daftar |
 | Ikon | Garis sederhana, satu set (mis. Lucide), tanpa ilustrasi dekoratif |
 | Jarak | Kelipatan 8 px; ruang kosong cukup antar baris aljabar |
 
 Mode gelap memakai palet yang sama dengan kecerahan disesuaikan; kontras tetap ≥ 4.5:1.
+
+### Maskot "Sungi"
+
+Sungi adalah hamster matematika yang memegang kartu bersimbol. Ia dibuat sebagai SVG statis di [maskot.js](../../frontend/src/components/maskot.js), dan ikon aplikasi dibuat dari gambar yang sama (`npm run ikon`).
+
+| Ekspresi | Kartu | Dipakai di |
+|----------|-------|-----------|
+| senang | ≥ | Sapaan beranda, logo, Kartu Aturan |
+| hore | ✓ | Umpan balik benar, skor kuis tinggi, semua modul selesai |
+| semangat | ↻ | Umpan balik "belum tepat" (menyemangati, tidak menyalahkan), skor kuis rendah |
+| mikir | ? | Petunjuk, halaman tidak ditemukan, modul belum tersedia |
+
+Aturan pemakaian (agar tetap sejalan dengan EL03/DS03 — "gambar secukupnya"):
+1. **Tidak bergerak** (tanpa animasi) dan berukuran kecil (32–96 px).
+2. **Tidak muncul** di layar materi, contoh langkah demi langkah, dan garis bilangan, tempat siswa paling membutuhkan fokus.
+3. Pesan selalu ditulis sebagai teks. Sungi hanya hiasan (`aria-hidden`) dan tidak pernah menjadi satu-satunya pembawa informasi.
+4. Selain logo kecil di bilah atas, umumnya hanya **satu** Sungi yang terlihat. Satu-satunya pengecualian: di latihan, petunjuk dan umpan balik bisa tampil bersamaan saat siswa mencoba lagi setelah membuka petunjuk.
+
+### Tanya Sungi (pendamping AI)
+
+```
+┌──────────────────────────────┐
+│ 🐹 Tanya Sungi           [✕] │
+│ Sungi memakai kecerdasan     │
+│ buatan dan bisa keliru…      │
+│ ┌──────────────────────────┐ │
+│ │ Soal: −3x + 5 ≤ 11       │ │
+│ └──────────────────────────┘ │
+│ Sungi: Hai! Tanyakan apa aja │
+│ [Mulai dari mana?] [Kapan    │
+│  tanda dibalik?]             │
+│            Kamu: aku bingung │
+│ Sungi: Coba kurangi dulu…    │
+│ [ Tulis pertanyaanmu… ][Kirim]│
+└──────────────────────────────┘
+```
+- Dibuka dari tombol **💬** di bilah atas (di samping **?**). Tombol hanya muncul bila server punya kunci Gemini dan guru tidak mematikannya.
+- **Soal yang sedang dikerjakan ditampilkan di atas percakapan** sehingga siswa tidak perlu mengingatnya.
+- Tiga **pertanyaan cepat** sesuai keadaan (soal aktif / contoh / tanpa soal) mengurangi beban mengetik.
+- Saat **offline** muncul ajakan membuka Kartu Aturan; saat **Cek Cepat** kolom tanya dikunci.
 
 ## 6.5 Aksesibilitas
 

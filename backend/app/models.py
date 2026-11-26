@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from sqlalchemy import UniqueConstraint
 from sqlmodel import Field, SQLModel
 
-PENGATURAN_KELAS_BAWAAN = {"promptPenjelasan": True, "skalaBeban": False}
+PENGATURAN_KELAS_BAWAAN = {"promptPenjelasan": True, "skalaBeban": False, "pendampingAI": True}
 
 
 def sekarang() -> datetime:

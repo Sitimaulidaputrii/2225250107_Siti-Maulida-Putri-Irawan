@@ -2,6 +2,12 @@
   "id": "M2",
   "judul": "Garis Bilangan",
   "tujuan": "Menyajikan himpunan penyelesaian pada garis bilangan dengan bulatan dan arsiran yang tepat.",
+  "rmt": {
+    "makna": "Garis bilangan membuat kita bisa MELIHAT semua nilai yang memenuhi pertidaksamaan sekaligus, seperti peta yang menunjukkan seluruh wilayah.",
+    "alat": ["garis bilangan", "bulatan terbuka/tertutup", "arsiran"],
+    "transendensi": "Bulatan tertutup berarti batas ikut, bulatan terbuka berarti batas tidak ikut. Aturan ini berlaku untuk batas berapa pun, termasuk pecahan.",
+    "refleksi": "Bagaimana caramu memutuskan bulatan terbuka atau tertutup?"
+  },
   "bagian": [
     {
       "jenis": "materi",

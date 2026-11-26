@@ -1,6 +1,6 @@
 # Lembar Validasi Ahli Media
 
-**Produk:** TandaTepat — aplikasi pembelajaran PtLSV (Progressive Web App)
+**Produk:** PtLSV Space — aplikasi pembelajaran PtLSV (Progressive Web App)
 **Peneliti:** Siti Maulida Putri Irawan
 
 | Identitas validator | |

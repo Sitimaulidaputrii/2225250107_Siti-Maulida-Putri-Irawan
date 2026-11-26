@@ -2,6 +2,12 @@
   "id": "M4",
   "judul": "Kali & Bagi Kedua Ruas",
   "tujuan": "Menjelaskan dan menerapkan aturan perkalian/pembagian kedua ruas dengan bilangan positif dan negatif.",
+  "rmt": {
+    "makna": "Saat dikali bilangan negatif, urutan bilangan di garis bilangan tercermin: yang tadinya lebih besar menjadi lebih kecil. Karena itulah tanda dibalik — ada alasannya, bukan sekadar hafalan.",
+    "alat": ["garis bilangan (pencerminan)", "kedua ruas", "tanda dibalik ⇄"],
+    "transendensi": "Mengalikan atau membagi kedua ruas dengan bilangan negatif SELALU membalik tanda, berapa pun bilangannya. Dengan bilangan positif, tanda tetap.",
+    "refleksi": "Jelaskan dengan kata-katamu: mengapa tanda harus dibalik saat dibagi bilangan negatif?"
+  },
   "leppink": true,
   "bagian": [
     {

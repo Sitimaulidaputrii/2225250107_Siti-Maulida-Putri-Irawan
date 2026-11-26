@@ -17,16 +17,16 @@ export default defineConfig({
       registerType: 'prompt', // tampilkan "Versi baru tersedia" alih-alih muat ulang paksa
       includeAssets: ['icons/apple-touch-icon.png', 'konten/*.json'],
       manifest: {
-        name: 'TandaTepat — Belajar PtLSV',
-        short_name: 'TandaTepat',
+        name: 'PtLSV Space — Belajar Pertidaksamaan',
+        short_name: 'PtLSV Space',
         description: 'Belajar pertidaksamaan linear satu variabel langkah demi langkah.',
         lang: 'id',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#FFFFFF',
-        theme_color: '#1D4ED8',
+        background_color: '#DBE9FC',
+        theme_color: '#FFFFFF',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

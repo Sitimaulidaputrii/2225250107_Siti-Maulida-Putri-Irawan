@@ -19,6 +19,7 @@ import { tampilMatematika, teksRapi } from '../ui/matematika.js';
 import { garisBilangan, garisPerbandingan, garisUntuk, keadaanDariHasil, rentangUntuk } from './garisBilangan.js';
 import { barisLangkah } from './langkahDemiLangkah.js';
 import { papanTanda } from './papanTanda.js';
+import { isiUmpan } from './umpan.js';
 
 export const MAKS_PERCOBAAN = 2;
 
@@ -38,9 +39,7 @@ function kotakUmpan() {
 }
 
 function tampilkanUmpan(kotak, { benar, pesan, tambahan = [] }) {
-  kotak.hidden = false;
-  kotak.className = benar ? 'umpan umpan-benar' : 'umpan umpan-cek';
-  kotak.replaceChildren(el('p', { class: 'umpan-judul' }, benar ? 'Tepat! 🙂' : 'Belum tepat'), ...(pesan ? [el('p', {}, ...teksCampur(pesan))] : []), ...tambahan);
+  isiUmpan(kotak, { benar, isi: [pesan ? el('p', {}, ...teksCampur(pesan)) : null, ...tambahan] });
 }
 
 /** Kerangka percobaan bersama: hitung percobaan, umpan balik, dan penyelesaian butir. */

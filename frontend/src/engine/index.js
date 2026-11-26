@@ -1,4 +1,4 @@
-/** Titik masuk mesin matematika TandaTepat. */
+/** Titik masuk mesin matematika PtLSV Space. */
 export { Pecahan } from './pecahan.js';
 export { GalatParse, Linear, parseLinear, parsePertidaksamaan } from './parser.js';
 export {

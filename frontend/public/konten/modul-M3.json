@@ -2,6 +2,12 @@
   "id": "M3",
   "judul": "Tambah & Kurang Kedua Ruas",
   "tujuan": "Menerapkan sifat penjumlahan dan pengurangan kedua ruas tanpa mengubah tanda.",
+  "rmt": {
+    "makna": "Seperti timbangan yang tetap miring ke arah yang sama bila kedua sisi ditambah beban yang sama, pertidaksamaan tetap benar bila kedua ruas ditambah atau dikurangi bilangan yang sama.",
+    "alat": ["kedua ruas", "operasi kebalikan", "cek substitusi"],
+    "transendensi": "Menambah atau mengurangi kedua ruas dengan bilangan apa pun — positif, negatif, atau pecahan — tidak pernah mengubah tanda.",
+    "refleksi": "Mengapa tanda tetap saat kedua ruas ditambah atau dikurangi?"
+  },
   "bagian": [
     {
       "jenis": "materi",

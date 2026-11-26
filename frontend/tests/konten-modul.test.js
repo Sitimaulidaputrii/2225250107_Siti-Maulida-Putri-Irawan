@@ -84,6 +84,12 @@ describe('konten modul', () => {
       const k = muat(nama);
       expect(nama).toBe(`modul-${k.id}.json`);
       expect(k.judul && k.tujuan, 'judul & tujuan').toBeTruthy();
+      // Model RMT: setiap modul punya mediasi makna, alat berpikir, transendensi, dan pertanyaan refleksi
+      expect(k.rmt, `${k.id}: blok rmt`).toBeTruthy();
+      for (const f of ['makna', 'transendensi', 'refleksi']) {
+        expect(typeof k.rmt[f] === 'string' && k.rmt[f].length > 10, `${k.id}: rmt.${f}`).toBe(true);
+      }
+      expect(Array.isArray(k.rmt.alat) && k.rmt.alat.length > 0, `${k.id}: rmt.alat`).toBe(true);
       expect(k.bagian.length).toBeGreaterThan(0);
       k.bagian.forEach((bag, i) => {
         const lokasi = `${k.id}/bagian ${i}`;

@@ -17,6 +17,10 @@
 | TP5 | Menyelesaikan PtLSV bentuk beragam (variabel di dua ruas, tanda kurung, pecahan sederhana) | M5 |
 | TP6 | Memodelkan dan menyelesaikan masalah kontekstual (soal cerita) yang berkaitan dengan PtLSV | M6 |
 
+## 4.2a Model Pembelajaran
+
+Aplikasi memakai model **Rigorous Mathematical Thinking** (dokumen 11). Setiap modul dibuka dengan kartu MLE (Tujuan, Makna, Alat berpikir) dan ditutup dengan kartu Bawa pulang (transendensi) serta jurnal refleksi. Setiap soal latihan mengikuti siklus **Amati → Kerjakan → Uji → Refleksi**. Isi kartu MLE tiap modul ada di blok `"rmt"` pada `frontend/public/konten/modul-*.json`.
+
 ## 4.3 Alur Modul (Urutan Sederhana → Kompleks)
 
 ```

@@ -69,6 +69,8 @@ Sesuaikan dengan kalender akademik sekolah (hindari minggu ujian/libur).
 | Sprint 3 — M4 & Lab | ✅ Selesai | Eksperimen + garis perbandingan beranimasi, contoh berpasangan, strategi alternatif, prompt penjelasan diri |
 | Sprint 4 — M5, M6 | ✅ Selesai | Bentuk beragam; soal cerita 5 tahap dengan stabilo dan diagnosis E7/E8 |
 | Sprint 5 — backend & dasbor | ✅ Selesai | Akun guru/siswa, kelas, sinkron idempoten, dasbor, ekspor CSV, skala Paas & Leppink, pengaturan tampilan |
+| Tampilan & pendamping AI | ✅ Selesai | Tema biru pastel bertema luar angkasa, maskot Sungi, nama **PtLSV Space**; **Tanya Sungi** (Gemini) dengan konteks soal, tanpa membocorkan jawaban, dapat dimatikan guru |
+| Model RMT | ✅ Selesai | Kartu MLE (tujuan, makna, alat berpikir), siklus Amati → Kerjakan → Uji → Refleksi, Bawa pulang + jurnal refleksi, Sungi sebagai mediator MLE (dokumen 11) |
 | Perangkat uji coba (minggu 12–16) | ✅ Disiapkan | Instrumen di [docs/instrumen/](../instrumen/README.md), skrip analisis di `tools/analisis/` |
 | Deploy ke hosting | ⏳ Menunggu | Perlu akun hosting milik peneliti; `Dockerfile` siap |
 | Wawancara tambahan, validasi ahli, uji coba di sekolah | ⏳ Menunggu | Kegiatan lapangan oleh peneliti |

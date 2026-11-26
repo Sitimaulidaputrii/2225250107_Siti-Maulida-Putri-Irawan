@@ -42,7 +42,7 @@ def test_batas_percobaan_masuk(klien, guru):
 
 def test_buat_dan_daftar_kelas(klien, guru, kelas):
     assert len(kelas["kode"]) == 6
-    assert kelas["pengaturan"] == {"promptPenjelasan": True, "skalaBeban": False}
+    assert kelas["pengaturan"] == {"promptPenjelasan": True, "skalaBeban": False, "pendampingAI": True}
     daftar = klien.get("/api/kelas", headers=auth(guru["token"])).json()
     assert [k["nama"] for k in daftar] == ["IX-A"]
     assert daftar[0]["jumlah_siswa"] == 0
@@ -83,7 +83,7 @@ def test_token_siswa_tidak_berlaku_untuk_guru(klien, siswa):
 def test_siswa_membaca_pengaturan_kelas(klien, guru, kelas, siswa):
     klien.patch(f"/api/kelas/{kelas['id']}/pengaturan", json={"promptPenjelasan": False, "skalaBeban": True}, headers=auth(guru["token"]))
     r = klien.get("/api/kelas/saya", headers=auth(siswa["token"])).json()
-    assert r["pengaturan"] == {"promptPenjelasan": False, "skalaBeban": True}
+    assert r["pengaturan"] == {"promptPenjelasan": False, "skalaBeban": True, "pendampingAI": True}
 
 
 # ------------------------------------------------------------------ progres

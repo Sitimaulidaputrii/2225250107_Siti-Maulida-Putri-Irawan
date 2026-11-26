@@ -2,6 +2,12 @@
   "id": "M6",
   "judul": "Soal Cerita",
   "tujuan": "Memodelkan dan menyelesaikan masalah kontekstual yang berkaitan dengan PtLSV.",
+  "rmt": {
+    "makna": "Uang saku, kapasitas lift, atau nilai minimal ujian adalah masalah sehari-hari yang bisa dimodelkan dengan pertidaksamaan. Matematika membantu kita memutuskan dengan tepat.",
+    "alat": ["stabilo (tandai informasi)", "tabel Diketahui–Ditanya–Model", "garis bilangan"],
+    "transendensi": "Urutan Tandai → Misalkan → Model → Selesaikan → Tafsirkan bisa dipakai untuk soal cerita apa pun, bahkan di pelajaran lain seperti IPA.",
+    "refleksi": "Tahap mana dalam soal cerita yang paling membantumu? Mengapa?"
+  },
   "leppink": true,
   "bagian": [
     {

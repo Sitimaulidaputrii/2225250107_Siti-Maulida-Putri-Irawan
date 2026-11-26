@@ -13,6 +13,7 @@ export const PENGATURAN_BAWAAN = {
 export const KELAS_BAWAAN = {
   promptPenjelasan: true, // prompt penjelasan diri (GL04)
   skalaBeban: false, // skala usaha mental Paas & kuesioner beban kognitif
+  pendampingAI: true, // pendamping AI "Tanya Sungi"
 };
 
 let cacheTampilan = null;
@@ -38,6 +39,7 @@ export async function ambilPengaturanKelas() {
 export async function simpanPengaturanKelas(nilai) {
   cacheKelas = { ...KELAS_BAWAAN, ...nilai };
   await simpan('pengaturanKelas', cacheKelas);
+  window.dispatchEvent(new CustomEvent('pengaturan-kelas'));
   return cacheKelas;
 }
 

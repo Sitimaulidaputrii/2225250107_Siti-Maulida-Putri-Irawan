@@ -4,6 +4,7 @@
  * - store "percobaan"  : log setiap jawaban (untuk sinkron ke server di Sprint 5)
  * Jika IndexedDB tidak tersedia (mode privat tertentu), memakai memori sementara.
  */
+// Nama lama aplikasi sengaja dipertahankan: mengganti nama basis data akan menghapus progres siswa yang sudah tersimpan.
 const NAMA_DB = 'tandatepat';
 const VERSI_DB = 1;
 
@@ -111,6 +112,15 @@ export async function tandaiTersinkron(ids) {
 }
 
 // --------------------------------------------------------- skala beban kognitif
+
+/** Jurnal refleksi RMT (hanya di perangkat siswa). */
+export async function catatJurnal({ modul, pertanyaan, teks }) {
+  const daftar = await ambil('jurnal', []);
+  daftar.push({ id: idAcak(), waktu: new Date().toISOString(), modul, pertanyaan, teks });
+  await simpan('jurnal', daftar);
+}
+
+export const ambilJurnal = () => ambil('jurnal', []);
 
 /** Menyimpan jawaban skala beban kognitif (Paas / Leppink) untuk dikirim ke server. */
 export async function catatSkala(data) {

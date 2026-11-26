@@ -12,9 +12,14 @@ import { parsePertidaksamaan } from '../engine/parser.js';
 import { ambilPengaturanKelas } from '../pengaturan.js';
 import { catatPercobaan } from '../penyimpanan.js';
 import { renderButir } from './soal.js';
+import { sungiBerkata } from './maskot.js';
+import { isiUmpan, tambahKeUmpan } from './umpan.js';
 import { tampilMatematika, teksRapi } from '../ui/matematika.js';
 import { barisLangkah, langkahDemiLangkah } from './langkahDemiLangkah.js';
 import { papanTanda } from './papanTanda.js';
+import { amatiSoal, ujiJawaban } from './siklusRmt.js';
+import { aturKonteks, aturSoalAktif } from '../pendamping/konteks.js';
+import { NAMA_KESALAHAN } from '../engine/diagnosis.js';
 
 const NAMA_FASE = {
   contoh: 'Contoh',
@@ -134,6 +139,7 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
 
   function tampilContoh() {
     const soal = buatSoal(targetLevel, rng, opsiGenerator);
+    aturSoalAktif(soal, { sudahSelesai: true });
     const lanjut = el('button', {
       type: 'button',
       class: 'tombol',
@@ -152,6 +158,7 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
   function soalBaru() {
     if (status.fase === 'contoh') return tampilContoh();
     const soal = buatSoal(targetLevel, rng, opsiGenerator);
+    aturSoalAktif(soal);
     const langkah = soal.langkah;
     const mandiri = status.fase === 'mandiri';
     const kosong = new Set(langkahDikosongkan(status.fase, langkah).filter((i) => langkah[i].operasi?.jenis !== 'uraikan' || i === langkah.length - 1));
@@ -179,15 +186,13 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
         isi.push(el('details', { open: true }, el('summary', {}, 'Contoh serupa'),
           el('ol', { class: 'daftar-langkah' }, ...serupa.langkah.map(barisLangkah))));
       }
-      kotakPetunjuk.replaceChildren(...isi);
+      kotakPetunjuk.replaceChildren(sungiBerkata({ ekspresi: 'mikir', ukuran: 48 }, ...isi));
       tombolPetunjuk.textContent = tingkatPetunjuk < 2 ? '💡 Petunjuk lagi' : tingkatPetunjuk < 3 ? '📖 Contoh serupa' : '💡 Petunjuk';
       tombolPetunjuk.disabled = tingkatPetunjuk >= 3;
     }
 
     function tampilUmpan(benar, pesan) {
-      umpan.hidden = false;
-      umpan.className = benar ? 'umpan umpan-benar' : 'umpan umpan-cek';
-      umpan.replaceChildren(el('p', { class: 'umpan-judul' }, benar ? 'Tepat! 🙂' : 'Hampir!'), ...(pesan ? [el('p', {}, teksRapi(pesan))] : []));
+      isiUmpan(umpan, { benar, judul: benar ? 'Tepat!' : 'Hampir!', isi: [pesan ? el('p', {}, teksRapi(pesan)) : null] });
     }
 
     function renderLangkah() {
@@ -203,12 +208,13 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
     }
 
     function selesaiSoal(peristiwa) {
+      aturKonteks({ sudahSelesai: true });
       area.replaceChildren();
       daftar.replaceChildren(...langkah.map(barisLangkah));
       tombolPetunjuk.hidden = true;
       kotakPetunjuk.hidden = true;
       if (peristiwa) {
-        umpan.append(el('p', { class: 'umpan-peristiwa' }, pesanPeristiwa(peristiwa)));
+        tambahKeUmpan(umpan, el('p', { class: 'umpan-peristiwa' }, pesanPeristiwa(peristiwa)));
       }
       if (peristiwa === 'naikLevel' || peristiwa === 'tuntas') {
         onTuntas();
@@ -228,14 +234,18 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
               const faseSebelum = status.fase;
               tampilUmpan(true);
               selesaiSoal(nilaiAkhir(true, null));
+              // RMT: validasi (uji substitusi) lalu refleksi (penjelasan diri)
+              const uji = ujiJawaban(soal.soal, langkah.at(-1).ekspresi);
+              if (uji) umpan.after(uji);
               if (promptAktif && faseSebelum !== 'mandiri' && langkah.some((l) => l.dibalik)) {
-                umpan.after(promptPenjelasan());
+                (uji ?? umpan).after(promptPenjelasan());
               }
             } else {
               const peristiwa = nilaiAkhir(false, d.kode);
+              aturKonteks({ salahTerakhir: `${d.kode} – ${NAMA_KESALAHAN[d.kode] ?? ''}; jawaban siswa: x ${jawaban.tanda} ${teksRapi(String(jawaban.nilai))}` });
               tampilUmpan(false, d.pesan);
               if (peristiwa === 'turunFase') {
-                umpan.append(el('p', { class: 'umpan-peristiwa' }, pesanPeristiwa(peristiwa)));
+                tambahKeUmpan(umpan, el('p', { class: 'umpan-peristiwa' }, pesanPeristiwa(peristiwa)));
                 selesaiSoal(null);
               } else {
                 papan.reset();
@@ -270,12 +280,26 @@ export function latihan({ status, pengaturan, lewatiContoh, onSimpan, onTuntas, 
       area.replaceChildren(el('p', { class: 'latihan-tanya' }, 'Langkah berikutnya apa?'), el('div', { class: 'daftar-opsi' }, ...tombol));
     }
 
+    // RMT "Amati" (analisis tugas) hanya di fase berbantuan; di fase mandiri siswa merencanakan sendiri
+    const perluAmati = status.fase === 'lengkapi1' || status.fase === 'lengkapi2';
+    const amati = perluAmati
+      ? amatiSoal({ langkah, onSelesai: () => {
+        daftar.hidden = false;
+        area.hidden = false;
+        tombolPetunjuk.hidden = false;
+      } })
+      : null;
     wadah.replaceChildren(
       kepala(),
       el('p', { class: 'latihan-tanya' }, 'Selesaikan:'),
       el('div', { class: 'soal-besar', 'data-soal': soal.soal }, tampilMatematika(soal.soal, { besar: true })),
-      daftar, area, umpan, kotakPetunjuk,
+      amati, daftar, area, umpan, kotakPetunjuk,
       el('div', { class: 'baris-tombol' }, tombolPetunjuk, tombolBerikut));
+    if (amati) {
+      daftar.hidden = true;
+      area.hidden = true;
+      tombolPetunjuk.hidden = true;
+    }
     // Selama langkah awal yang tidak kosong, tampilkan langsung
     if (!mandiri) while (indeksAktif < terakhir && !kosong.has(indeksAktif)) indeksAktif++;
     renderArea();

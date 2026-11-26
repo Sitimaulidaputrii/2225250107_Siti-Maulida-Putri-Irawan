@@ -1,13 +1,15 @@
 /** Halaman alat: Latihan Bebas, Progresku, Pengaturan. */
+import { planet } from '../components/planet.js';
 import { latihan } from '../components/latihan.js';
 import { el } from '../dom.js';
 import { statusAwal } from '../engine/adaptif.js';
 import { NAMA_KESALAHAN } from '../engine/diagnosis.js';
 import { DAFTAR_MODUL } from '../modul.js';
 import { ambilPengaturan, simpanPengaturan } from '../pengaturan.js';
-import { ambilProgres, ambilSemuaPercobaan } from '../penyimpanan.js';
+import { ambilProgres, ambilSemuaPercobaan, ambilJurnal } from '../penyimpanan.js';
 import { muatKonten } from './modul.js';
 import { bagianKelas } from './kelas.js';
+import { sungiBerkata } from '../components/maskot.js';
 
 const kembali = () => el('a', { href: '#/', class: 'kembali' }, '← Beranda');
 
@@ -60,11 +62,13 @@ export function progres() {
   Promise.all([
     Promise.all(tersedia.map((m) => Promise.all([muatKonten(m.id), ambilProgres(m.id)]))),
     ambilSemuaPercobaan(),
-  ]).then(([data, percobaan]) => {
+    ambilJurnal(),
+  ]).then(([data, percobaan, jurnal]) => {
     const benar = percobaan.filter((p) => p.benar).length;
     const kesalahan = ringkasKesalahan(percobaan);
     wadah.replaceChildren(kembali(), el('h1', {}, 'Progresku'),
-      el('div', { class: 'kartu skor' },
+      el('div', { class: 'kartu skor skor-progres' },
+        el('span', { class: 'skor-ikon', 'aria-hidden': 'true' }, '⭐'),
         el('p', { class: 'skor-angka' }, `${benar} / ${percobaan.length}`),
         el('p', {}, 'jawaban benar dari semua percobaan')),
       el('h2', {}, 'Modul'),
@@ -73,8 +77,9 @@ export function progres() {
         const total = konten?.bagian.length ?? 0;
         const persen = total ? Math.round((p.selesai.length / total) * 100) : 0;
         const kuis = Object.values(p.kuis).map((k) => `${k.skor}%`).join(', ');
-        return el('li', {}, el('a', { href: `#/modul/${m.id}`, class: 'bagian progres-modul' },
-          el('span', { class: 'bagian-judul' }, `${m.id} · ${m.judul}`),
+        return el('li', {}, el('a', { href: `#/modul/${m.id}`, class: `bagian progres-modul${persen === 100 ? ' tuntas' : ''}` },
+          planet(m.id, { ukuran: 40 }),
+          el('span', { class: 'bagian-judul' }, `${m.judul}${persen === 100 ? ' ⭐' : ''}`),
           el('span', { class: 'bilah', role: 'progressbar', 'aria-valuenow': String(persen), 'aria-valuemin': '0', 'aria-valuemax': '100' },
             el('span', { class: 'bilah-isi', style: `width:${persen}%` })),
           el('span', { class: 'alat-ringkas' }, `${p.selesai.length}/${total} bagian${kuis ? ` · kuis ${kuis}` : ''}`)));
@@ -85,7 +90,15 @@ export function progres() {
           el('li', {}, el('a', { href: `#/modul/${MODUL_PENGUATAN[kode]}`, class: 'bagian' },
             el('span', { class: 'bagian-judul' }, NAMA_KESALAHAN[kode]),
             el('span', { class: 'alat-ringkas' }, `${n}× · latih di ${MODUL_PENGUATAN[kode]}`)))))
-        : el('p', { class: 'redup' }, 'Belum ada pola kesalahan. Terus berlatih! 💪'));
+        : sungiBerkata({ ekspresi: 'hore', ukuran: 56 }, el('p', {}, 'Belum ada pola kesalahan. Terus berlatih! 💪')),
+      el('h2', {}, '📝 Jurnal refleksiku'),
+      jurnal.length
+        ? el('ul', { class: 'daftar-jurnal' }, ...jurnal.slice(-6).reverse().map((j) =>
+          el('li', { class: 'kartu jurnal' },
+            el('p', { class: 'jurnal-meta' }, `${j.modul} · ${new Date(j.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}`),
+            el('p', { class: 'redup' }, j.pertanyaan),
+            el('p', {}, j.teks))))
+        : el('p', { class: 'redup' }, 'Jurnal muncul setelah kamu menyelesaikan satu modul.'));
   });
   return wadah;
 }

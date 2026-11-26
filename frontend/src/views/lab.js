@@ -5,6 +5,7 @@
  */
 import { garisPerbandingan } from '../components/garisBilangan.js';
 import { renderButir } from '../components/soal.js';
+import { buatUmpan } from '../components/umpan.js';
 import { el } from '../dom.js';
 import { Pecahan } from '../engine/pecahan.js';
 import { tampilMatematika, teksRapi } from '../ui/matematika.js';
@@ -83,9 +84,11 @@ export function lab() {
       pilihan.forEach((p) => (p.disabled = true));
       const tetap = t1 === t2;
       tanya.append(
-        el('div', { class: t === t2 ? 'umpan umpan-benar' : 'umpan umpan-cek' },
-          el('p', { class: 'umpan-judul' }, t === t2 ? 'Tebakanmu tepat! 🙂' : 'Lihat garis bilangannya:'),
-          el('p', {}, tampilMatematika(`${a2} ${t2} ${b2}`, { dibalik: !tetap }), tetap ? ' — tanda tetap.' : ' — tanda dibalik!')),
+        buatUmpan({
+          benar: t === t2,
+          judul: t === t2 ? 'Tebakanmu tepat!' : 'Lihat garis bilangannya:',
+          isi: [el('p', {}, tampilMatematika(`${a2} ${t2} ${b2}`, { dibalik: !tetap }), tetap ? ' — tanda tetap.' : ' — tanda dibalik!')],
+        }),
         garisPerbandingan({ a, b, a2, b2 }));
       riwayat.push({ teks: `${s.a} ${t1} ${s.b}  →  ${lambang} ${nTeks}  →  ${a2} ${t2} ${b2}`, tetap, negatif: s.n < 0 });
       perbaruiCatatan();

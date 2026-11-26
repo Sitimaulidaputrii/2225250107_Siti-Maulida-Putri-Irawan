@@ -1,8 +1,15 @@
+import '@fontsource/nunito/latin-400.css';
+import '@fontsource/nunito/latin-600.css';
+import '@fontsource/nunito/latin-700.css';
+import '@fontsource/nunito/latin-800.css';
 import './styles/main.css';
 import './styles/komponen.css';
+import './styles/tema.css';
 import { registerSW } from 'virtual:pwa-register';
 import { bukaKartuAturan } from './components/kartuAturan.js';
-import { buatRouter } from './router.js';
+import { siapkanPendamping } from './components/pendamping.js';
+import { kosongkanKonteks } from './pendamping/konteks.js';
+import { buatRouter, parseRute } from './router.js';
 import { beranda } from './views/beranda.js';
 import { tentang, tidakDitemukan } from './views/lainnya.js';
 import { modul } from './views/modul.js';
@@ -14,6 +21,12 @@ import { mulaiSinkronOtomatis, sinkronNanti } from './sync.js';
 
 ambilPengaturan().then(terapkanTampilan);
 document.getElementById('tombol-aturan').addEventListener('click', bukaKartuAturan);
+siapkanPendamping(document.getElementById('tombol-sungi'));
+
+// Konteks Tanya Sungi dikosongkan SEBELUM halaman baru dirender (pendengar ini didaftarkan lebih dulu)
+const konteksDariRute = () => kosongkanKonteks(parseRute(location.hash).nama);
+window.addEventListener('hashchange', konteksDariRute);
+konteksDariRute();
 
 buatRouter(
   {

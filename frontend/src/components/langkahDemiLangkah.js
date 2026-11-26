@@ -34,9 +34,12 @@ function substitusi(ruas, t) {
   return ruas.replace(/(\d)\s*x/g, `$1(${t})`).replace(/x/g, v);
 }
 
-/** Baris "Cek dengan x = 0: −3(0) + 5 = 5 ≤ 11 ✔" */
-export function cekSubstitusi(soal) {
-  const t = nilaiUji(soal);
+/**
+ * Baris "Cek dengan x = 0: −3(0) + 5 = 5 ≤ 11 ✔".
+ * Tanpa t: memakai bilangan dari himpunan penyelesaian. Dengan t: bilangan pilihan siswa
+ * (bisa juga di luar himpunan → hasilnya "salah ✘").
+ */
+export function cekSubstitusi(soal, t = nilaiUji(soal), { judul } = {}) {
   const { kiri, kanan, op } = parsePertidaksamaan(soal);
   const teks = String(soal).replace(/≤/g, '<=').replace(/≥/g, '>=');
   const [ruasKiri, ruasKanan] = teks.split(/<=|>=|<|>|=/);
@@ -44,10 +47,10 @@ export function cekSubstitusi(soal) {
   const nn = kanan.nilaiPada(new Pecahan(t));
   const ringkas = (ruas, n) => (/x/.test(ruas) ? `${substitusi(ruas.trim(), t)} = ${n}` : `${n}`);
   return el('div', { class: 'cek' },
-    el('p', { class: 'cek-judul' }, `Cek dengan x = ${teksRapi(String(t))} (bilangan dari himpunan penyelesaian):`),
+    el('p', { class: 'cek-judul' }, judul ?? `Cek dengan x = ${teksRapi(String(t))} (bilangan dari himpunan penyelesaian):`),
     el('p', {}, teksRapi(`Ruas kiri: ${ringkas(ruasKiri, nk)}`)),
     el('p', {}, teksRapi(`Ruas kanan: ${ringkas(ruasKanan, nn)}`)),
-    el('p', { class: 'cek-hasil' }, tampilMatematika(`${nk} ${op} ${nn}`), ' benar ✔'));
+    el('p', { class: 'cek-hasil' }, tampilMatematika(`${nk} ${op} ${nn}`), memenuhi(soal, t) ? ' benar ✔' : ' salah ✘'));
 }
 
 /**

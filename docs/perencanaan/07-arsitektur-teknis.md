@@ -116,8 +116,8 @@ Project-Alpro/
 **`manifest.webmanifest`** (dihasilkan `vite-plugin-pwa`):
 ```json
 {
-  "name": "TandaTepat — Belajar PtLSV",
-  "short_name": "TandaTepat",
+  "name": "PtLSV Space — Belajar Pertidaksamaan",
+  "short_name": "PtLSV Space",
   "lang": "id",
   "start_url": "/",
   "scope": "/",
@@ -184,9 +184,11 @@ store "antrean"    : permintaan API yang menunggu daring
 | POST | `/api/progres/skala-beban` | Kirim skor beban kognitif | Siswa |
 | POST | `/api/kelas` | Buat kelas | Guru |
 | GET | `/api/kelas` | Daftar kelas guru | Guru |
-| PATCH | `/api/kelas/{id}/pengaturan` | Aktif/nonaktif fitur (prompt penjelasan, skala beban) | Guru |
+| PATCH | `/api/kelas/{id}/pengaturan` | Aktif/nonaktif fitur (prompt penjelasan, skala beban, Tanya Sungi) | Guru |
 | GET | `/api/guru/kelas/{id}/ringkasan` | Tabel siswa & distribusi kesalahan | Guru |
 | GET | `/api/guru/kelas/{id}/ekspor.csv` | Ekspor data anonim | Guru |
+| GET | `/api/pendamping/status` | Apakah Tanya Sungi aktif di server (ada `GEMINI_API_KEY`) | Publik |
+| POST | `/api/pendamping/tanya` | Pertanyaan siswa + riwayat singkat + konteks soal → jawaban Sungi (Gemini) | Publik/Siswa (dibatasi) |
 
 Dokumentasi interaktif otomatis tersedia di `/docs` (Swagger UI bawaan FastAPI).
 
@@ -299,3 +301,28 @@ Skrip ini dijalankan setiap kali bank soal diubah (manual atau otomatis lewat Gi
 - Semua lalu lintas HTTPS; CORS dibatasi ke domain aplikasi.
 - Batasi percobaan masuk (*rate limit*) untuk mencegah tebak PIN.
 - Kebijakan privasi singkat berbahasa sederhana ditampilkan saat pertama kali bergabung ke kelas, dan persetujuan orang tua/sekolah diperoleh sebelum uji coba.
+
+### Pendamping AI "Tanya Sungi" (Gemini)
+
+```
+Aplikasi (konteks: soal, kunci, langkah dari mesin JS) ──► FastAPI /api/pendamping/tanya ──► Gemini API
+                                                         (kunci API hanya di server)
+```
+
+- **Kunci API hanya di server** (`GEMINI_API_KEY` di `.env`/variabel lingkungan), tidak pernah di kode frontend.
+  Tanpa kunci, endpoint menjawab 503 dan tombol 💬 otomatis disembunyikan.
+- **Yang dikirim ke Google:** pesan siswa (≤ 300 karakter), ≤ 6 pesan riwayat, dan konteks soal.
+  **Tidak** dikirim: nama panggilan, kelas, kode pseudonim, atau ID siswa. Token siswa hanya dipakai
+  di server untuk memeriksa pengaturan kelas dan batas pemakaian.
+- **Isi percakapan tidak disimpan** di basis data maupun log server; riwayat hanya ada di memori perangkat
+  dan hilang saat soal berganti.
+- **Batas pemakaian:** 20 pesan/10 menit per siswa (atau per alamat IP untuk siswa mandiri) dan
+  3.000 pesan/hari untuk seluruh server (`AI_BATAS_PER_SISWA`, `AI_BATAS_HARIAN`).
+- **Model:** `GEMINI_MODEL` (bawaan `gemini-3.1-flash-lite`, cepat & hemat), dengan
+  `GEMINI_MODEL_CADANGAN` bila model utama sibuk. Filter keamanan Gemini diatur ketat
+  (`BLOCK_LOW_AND_ABOVE`) karena penggunanya anak-anak.
+- **Akurasi:** kunci jawaban dan langkah dihitung mesin matematika aplikasi lalu dikirim sebagai fakta,
+  sehingga Sungi tidak menghitung sendiri. Jawaban AI tetap bisa keliru; aplikasi menampilkan peringatan itu.
+- Jawaban ditampilkan sebagai teks biasa (bukan HTML) sehingga tidak dapat menyisipkan kode.
+- **Catatan penelitian:** karena pesan siswa dikirim ke layanan pihak ketiga (Google), sebutkan hal ini
+  dalam surat persetujuan orang tua/sekolah. Guru dapat mematikan fitur per kelas (mis. untuk kelas kontrol).

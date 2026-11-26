@@ -2,6 +2,12 @@
   "id": "M1",
   "judul": "Mengenal Pertidaksamaan",
   "tujuan": "Mengenali kalimat pertidaksamaan dan arti tanda <, >, ≤, ≥.",
+  "rmt": {
+    "makna": "Sehari-hari kita berkata \"minimal 17 tahun\" atau \"paling banyak 5 orang\". Matematika menuliskannya dengan tanda ≥ dan ≤ supaya tepat dan tidak ambigu.",
+    "alat": ["tanda <, >, ≤, ≥", "bahasa matematika", "himpunan penyelesaian"],
+    "transendensi": "Pertidaksamaan menyatakan BANYAK nilai sekaligus, bukan satu jawaban. Kata minimal, maksimal, lebih dari, dan kurang dari selalu bisa diterjemahkan menjadi tanda.",
+    "refleksi": "Apa beda pertidaksamaan dengan persamaan menurut kata-katamu sendiri?"
+  },
   "bagian": [
     {
       "jenis": "materi",

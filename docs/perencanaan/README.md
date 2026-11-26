@@ -1,12 +1,13 @@
 # Dokumen Perencanaan Aplikasi Pembelajaran PtLSV
 
-**Nama kerja aplikasi:** *TandaTepat* — Belajar Pertidaksamaan Linear Satu Variabel (PtLSV) langkah demi langkah
+**Nama kerja aplikasi:** *PtLSV Space* — Belajar Pertidaksamaan Linear Satu Variabel (PtLSV) langkah demi langkah
 *(nama dapat diganti kapan saja; cukup ubah di `manifest.webmanifest` dan judul halaman)*
 
 **Sasaran pengguna:** siswa SMP (Fase D), guru matematika sebagai pengguna sekunder
 **Platform:** Progressive Web App (PWA) — dibuka di browser, dapat **diinstal langsung dari browser** di Android, iOS, Windows, macOS tanpa Play Store / App Store
 **Bahasa pemrograman:** JavaScript (aplikasi siswa/frontend) dan Python (server/API + alat validasi bank soal)
-**Dasar perancangan:** Teori Beban Kognitif (*Cognitive Load Theory*) + hasil wawancara siswa S01 (7 November 2026)
+**Model pembelajaran:** *Rigorous Mathematical Thinking* (RMT; Kinard & Kozulin, 2008) — lihat dokumen 11
+**Prinsip desain tampilan:** Teori Beban Kognitif (*Cognitive Load Theory*) + hasil wawancara siswa S01 (7 November 2026)
 
 ---
 
@@ -24,6 +25,7 @@
 | 08 | [Rencana Pengembangan](08-rencana-pengembangan.md) | Model ADDIE, jadwal per minggu, sprint, risiko & mitigasi |
 | 09 | [Rencana Evaluasi & Uji Coba](09-rencana-evaluasi.md) | Validasi ahli, kepraktisan, keefektifan, pengukuran beban kognitif, instrumen |
 | 10 | [Panduan Instalasi & Deployment](10-instalasi-dan-deployment.md) | Menyiapkan lingkungan, menjalankan lokal, hosting, cara siswa menginstal aplikasi |
+| 11 | [Model Pembelajaran RMT](11-model-rmt.md) | Pemetaan komponen RMT (MLE, alat psikologis, fungsi kognitif, siklus validasi, refleksi) ke fitur aplikasi; sintaks; peta kognitif |
 
 ## Ringkasan Satu Paragraf
 

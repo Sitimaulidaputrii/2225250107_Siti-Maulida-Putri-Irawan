@@ -41,8 +41,11 @@ function skala(min, max, onPilih, labelUjung) {
       },
     }, String(v)));
   }
+  const baris = el('div', { class: 'skala-baris' }, ...tombol);
+  // ≤ 9 pilihan: satu baris; lebih dari itu (0–10): dua baris rapi agar tombol tetap mudah disentuh
+  baris.style.gridTemplateColumns = `repeat(${tombol.length <= 9 ? tombol.length : 6}, 1fr)`;
   return el('div', {},
-    el('div', { class: 'skala-baris' }, ...tombol),
+    baris,
     el('div', { class: 'skala-ujung' }, el('span', {}, labelUjung[0]), el('span', {}, labelUjung[1])));
 }
 

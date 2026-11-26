@@ -1,4 +1,4 @@
-"""Analisis data uji coba TandaTepat (dokumen 09) — hanya memakai pustaka bawaan Python.
+"""Analisis data uji coba PtLSV Space (dokumen 09) — hanya memakai pustaka bawaan Python.
 
 Perintah:
   python tools/analisis/analisis_data.py validasi  FILE.csv [--kategori 4] [--terendah 1]

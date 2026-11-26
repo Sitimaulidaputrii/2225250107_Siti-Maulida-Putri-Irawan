@@ -1,4 +1,4 @@
-"""Titik masuk server TandaTepat (FastAPI).
+"""Titik masuk server PtLSV Space (FastAPI).
 
 Menyediakan API di /api/... dan (bila sudah di-build) melayani aplikasi web
 dari frontend/dist sehingga cukup satu server untuk deployment (Opsi A).
@@ -13,13 +13,13 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import KUNCI_BAWAAN, pengaturan
 from .db import siapkan_db
-from .routers import auth, guru, kelas, progres, sistem
+from .routers import auth, guru, kelas, pendamping, progres, sistem
 
 # Pastikan manifest PWA dikirim dengan tipe yang benar di semua OS.
 mimetypes.add_type("application/manifest+json", ".webmanifest")
 mimetypes.add_type("text/javascript", ".js")
 
-log = logging.getLogger("tandatepat")
+log = logging.getLogger("ptlsv-space")
 
 
 @asynccontextmanager
@@ -30,7 +30,7 @@ async def siklus(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="TandaTepat API", version=sistem.VERSI_APLIKASI, lifespan=siklus)
+app = FastAPI(title="PtLSV Space API", version=sistem.VERSI_APLIKASI, lifespan=siklus)
 
 app.add_middleware(
     CORSMiddleware,
@@ -40,7 +40,7 @@ app.add_middleware(
 )
 
 # Router API didaftarkan SEBELUM file statis agar /api/... tidak tertutup.
-for r in (sistem, auth, kelas, progres, guru):
+for r in (sistem, auth, kelas, progres, guru, pendamping):
     app.include_router(r.router)
 
 if pengaturan.frontend_dist.is_dir():

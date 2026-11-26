@@ -1,6 +1,6 @@
 # Lembar Validasi Ahli Materi
 
-**Produk:** TandaTepat — aplikasi pembelajaran Pertidaksamaan Linear Satu Variabel (PtLSV) untuk SMP
+**Produk:** PtLSV Space — aplikasi pembelajaran Pertidaksamaan Linear Satu Variabel (PtLSV) untuk SMP
 **Peneliti:** Siti Maulida Putri Irawan
 
 | Identitas validator | |

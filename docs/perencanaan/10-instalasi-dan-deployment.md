@@ -52,7 +52,7 @@ app.mount("/", StaticFiles(directory="../frontend/dist", html=True), name="web")
 Langkah:
 1. `npm run build` → menghasilkan `frontend/dist/`.
 2. Deploy folder proyek ke layanan hosting Python yang mendukung HTTPS (mis. Render, Railway, PythonAnywhere, atau VPS kampus).
-3. Atur variabel lingkungan: `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`.
+3. Atur variabel lingkungan: `SECRET_KEY`, `DATABASE_URL`, `CORS_ORIGINS`, dan (opsional, untuk Tanya Sungi) `GEMINI_API_KEY`.
 
 Kelebihan: satu domain, tidak ada masalah CORS, mudah dikelola.
 
@@ -68,8 +68,8 @@ Kelebihan: frontend sangat cepat dan tetap hidup walau backend sedang tidur (sis
 ### Opsi C — Docker (satu image, paling mudah dipindah antar hosting)
 `Dockerfile` di akar proyek mem-build frontend lalu memasangnya bersama FastAPI:
 ```bash
-docker build -t tandatepat .
-docker run -p 8000:8000 -e SECRET_KEY="<teks acak 48 karakter>" -v tandatepat-data:/data tandatepat
+docker build -t ptlsv-space .
+docker run -p 8000:8000 -e SECRET_KEY="<teks acak 48 karakter>" -e GEMINI_API_KEY="<kunci Gemini>" -v ptlsv-space-data:/data ptlsv-space
 ```
 Hampir semua layanan hosting (Render, Railway, Fly.io, VPS) dapat menjalankan image ini langsung dari repositori GitHub. Basis data SQLite disimpan di volume `/data`; pastikan layanan yang dipilih menyediakan **disk permanen**, atau gunakan PostgreSQL.
 
@@ -82,7 +82,7 @@ Buat lembar panduan bergambar berisi langkah berikut + **kode QR** menuju alamat
 **Android (Chrome):**
 1. Pindai kode QR atau buka alamat aplikasi di Chrome.
 2. Ketuk tombol **"Instal Aplikasi"** di halaman, atau menu ⋮ → **Instal aplikasi** / **Tambahkan ke layar utama**.
-3. Ikon TandaTepat muncul di layar utama; buka sekali saat ada internet agar semua materi tersimpan untuk *offline*.
+3. Ikon PtLSV Space muncul di layar utama; buka sekali saat ada internet agar semua materi tersimpan untuk *offline*.
 
 **iPhone/iPad (Safari):**
 1. Buka alamat aplikasi di **Safari**.

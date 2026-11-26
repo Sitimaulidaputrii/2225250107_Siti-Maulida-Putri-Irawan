@@ -2,6 +2,12 @@
   "id": "M5",
   "judul": "Bentuk Beragam",
   "tujuan": "Menyelesaikan PtLSV bentuk beragam: variabel di dua ruas, tanda kurung, dan pecahan sederhana.",
+  "rmt": {
+    "makna": "Soal bisa tampil dengan kurung, pecahan, atau x di dua ruas, tetapi strukturnya sama: sederhanakan, kumpulkan suku x, lalu bagi dengan koefisiennya.",
+    "alat": ["sifat distributif", "KPK untuk pecahan", "kedua ruas"],
+    "transendensi": "Bentuk serumit apa pun bisa diubah menjadi ax + b < c. Setelah itu berlaku aturan yang sama seperti di M3 dan M4.",
+    "refleksi": "Langkah pertama apa yang kamu lakukan saat bertemu soal berbentuk kurung atau pecahan?"
+  },
   "bagian": [
     {
       "jenis": "materi",

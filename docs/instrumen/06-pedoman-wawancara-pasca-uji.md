@@ -14,6 +14,7 @@
 | IL | Beban intrinsik (kerumitan materi) |
 | EL | Beban ekstrinsik (penyajian) |
 | GL | Beban germane (yang membantu membangun pemahaman) |
+| RMT | Internalisasi alat berpikir & siklus RMT (dokumen 11) |
 | DS | Saran desain dari siswa |
 
 ## Daftar Pertanyaan
@@ -33,6 +34,12 @@
 | GL02 | Apakah pertanyaan "Mengapa…?" (Jelaskan!) membantu atau mengganggu? | GL04 |
 | GL03 | Saat bingung, apa yang kamu lakukan di aplikasi (petunjuk, contoh serupa, Kartu Aturan)? | GL03 |
 | GL04 | Apakah umpan balik saat salah membantumu memperbaiki jawaban? | IL05 |
+| RMT01 | Sebelum mulai menghitung, apa yang kamu amati dulu dari soal? | Analisis tugas (fase Input) |
+| RMT02 | Bagaimana caramu tahu jawabanmu benar tanpa melihat kunci? | Validasi / rigor |
+| RMT03 | Coba jelaskan mengapa tanda dibalik dengan memakai garis bilangan. | Alat psikologis, makna |
+| RMT04 | Selain soal tadi, di soal seperti apa lagi aturan ini berlaku? | Transendensi |
+| RMT05 | Apa yang kamu tulis di jurnal refleksi? Apakah menulisnya membantu? | Refleksi, metakognisi |
+| RMT06 | Apakah bantuan Sungi membuatmu berpikir sendiri, atau hanya memberi tahu? | Mediasi (MLE) |
 | DS01 | Apa yang perlu ditambah, dikurangi, atau diubah dari aplikasi ini? | DS01–DS03 |
 
 ## Lembar Pencatatan

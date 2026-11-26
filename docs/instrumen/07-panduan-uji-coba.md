@@ -55,6 +55,7 @@
 > Saya, ………………………… orang tua/wali dari ………………………… kelas ………, telah mendapat penjelasan tentang penelitian "Pengembangan Aplikasi Pembelajaran Pertidaksamaan Linear Satu Variabel Berbasis Teori Beban Kognitif" oleh Siti Maulida Putri Irawan. Saya memahami bahwa:
 > 1. Anak saya akan memakai aplikasi, mengerjakan tes, mengisi angket, dan mungkin diwawancarai (direkam suara).
 > 2. Aplikasi **tidak** mengumpulkan nama lengkap, email, nomor HP, foto, atau lokasi.
+> 2a. *(Hapus butir ini bila Tanya Sungi dimatikan.)* Aplikasi memiliki fitur tanya-jawab dengan kecerdasan buatan ("Tanya Sungi"). Pertanyaan yang diketik anak dikirim ke layanan Google Gemini untuk dijawab, **tanpa** nama atau identitas anak, dan tidak disimpan oleh aplikasi. Jawaban kecerdasan buatan dapat keliru.
 > 3. Hasil penelitian tidak memengaruhi nilai rapor anak saya.
 > 4. Anak saya boleh berhenti kapan saja tanpa konsekuensi.
 > 5. Data hanya dipakai untuk penelitian dan disajikan tanpa identitas.

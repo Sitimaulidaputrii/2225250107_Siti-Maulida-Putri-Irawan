@@ -9,6 +9,8 @@ Teori Beban Kognitif (Sweller, 1988; Sweller, van Merriënboer & Paas, 1998, 201
 
 Prinsip multimedia Mayer (2009, 2021) dipakai sebagai turunan praktis untuk tampilan layar.
 
+> **Hubungan dengan RMT.** Sejak versi ini, model pembelajaran aplikasi adalah *Rigorous Mathematical Thinking* (dokumen 11). Prinsip beban kognitif di dokumen ini tetap menjadi aturan desain: setiap tahap RMT (Amati, Uji, Refleksi, kartu MLE) disajikan singkat, satu langkah per layar, dan memudar seiring kemahiran.
+
 ## 2.2 Matriks Keterlacakan: Temuan → Prinsip → Keputusan Desain
 
 | ID Desain | Temuan wawancara | Prinsip | Keputusan desain dalam aplikasi |
@@ -21,7 +23,7 @@ Prinsip multimedia Mayer (2009, 2021) dipakai sebagai turunan praktis untuk tamp
 | D06 | GL01, GL05 | *Completion problem / fading* (Renkl & Atkinson) | Urutan: contoh lengkap → contoh dengan 1 langkah kosong → 2 langkah kosong → mandiri |
 | D07 | EL01 | *Variability of practice*; pasangan contoh | **Contoh berpasangan** (positif vs negatif; bentuk berbeda) ditampilkan berdampingan agar siswa melihat struktur yang sama |
 | D08 | EL01 | Strategi heuristik | Tombol **"Mulai dari mana?"** menampilkan pertanyaan pemandu: "Kumpulkan suku x di ruas mana?" |
-| D09 | EL03, DS03 | *Coherence* (hapus hal tak relevan) | Tanpa maskot bergerak, tanpa latar bergambar, tanpa musik; animasi hanya untuk proses matematis |
+| D09 | EL03, DS03 | *Coherence* (hapus hal tak relevan) | Tanpa latar bergambar dan tanpa musik; animasi hanya untuk proses matematis. Maskot **Sungi** (hamster) bersifat **statis, kecil**, dan hanya muncul di sapaan beranda, umpan balik, petunjuk, dan layar hasil — **tidak** di layar materi/contoh (lihat dokumen 06 §6.4) |
 | D10 | EL03 | *Signaling* | Warna dipakai **hanya** untuk makna: oranye = tanda dibalik, biru = suku x, abu-abu = konstanta |
 | D11 | EL02 | *Spatial contiguity* (hindari *split-attention*) | Penjelasan langkah ditempel **tepat di samping/bawah** baris aljabar yang dijelaskan, bukan di kotak terpisah |
 | D12 | DS03 | *Redundancy* | Tidak menampilkan teks panjang yang sama dengan narasi; penjelasan maksimal ±2 kalimat per langkah |
@@ -34,15 +36,17 @@ Prinsip multimedia Mayer (2009, 2021) dipakai sebagai turunan praktis untuk tamp
 | D19 | EL04 | Kendali tempo oleh siswa (*learner pacing*) | Tidak ada pengatur waktu / hitung mundur; siswa menentukan kecepatan sendiri |
 | D20 | EL01 (beban mengetik) | Mengurangi beban antarmuka | Jawaban akhir dimasukkan dengan **tombol tanda (<, >, ≤, ≥) + papan angka**, bukan mengetik bebas |
 | D21 | Semua | *Expertise reversal effect* | Bantuan berkurang otomatis bila siswa makin mahir; siswa mahir dapat melewati contoh |
+| D22 | GL03, IL05, EL01 | Bantuan *just-in-time* & tutor Sokratik; umpan balik elaboratif (Shute, 2008) | **Tanya Sungi** (pendamping AI, Gemini): siswa dapat bertanya kapan saja. Sungi menjawab **≤ 3 kalimat**, membimbing **satu langkah** dengan pertanyaan pemandu, dan **tidak memberi jawaban akhir** soal yang sedang dikerjakan. Kunci & langkah diambil dari mesin aplikasi agar tidak keliru. Soal ditampilkan di atas percakapan (hindari *split-attention*). Sungi **istirahat saat Cek Cepat**. Dapat dimatikan guru per kelas |
 
 ## 2.3 Hal yang Sengaja **Tidak** Dimasukkan
 
 | Fitur | Alasan ditiadakan |
 |-------|-------------------|
-| Animasi dekoratif, maskot, efek konfeti panjang | EL03, DS03 — mengganggu fokus |
+| Animasi dekoratif, maskot bergerak, efek konfeti panjang | EL03, DS03 — mengganggu fokus (maskot statis tetap dipakai secara terbatas untuk kehangatan & motivasi; lihat D09) |
 | Video penjelasan panjang | EL04 — sulit diikuti bila langkah banyak; diganti langkah yang dikendalikan siswa |
 | Papan peringkat (*leaderboard*) | Dapat menambah kecemasan; tidak ada dasar dari wawancara |
 | Batas waktu per soal | Menambah beban; bertentangan dengan DS02 ("lebih perlahan") |
+| AI yang memberi jawaban lengkap / chatbot bebas topik | Menghilangkan manfaat latihan dan pemudaran bantuan (D06, D21); jawaban panjang menambah EL. Karena itu AI dibatasi menjadi pembimbing singkat (D22) |
 | Materi di luar PtLSV pada versi 1 | Menjaga fokus dan cakupan proyek |
 
 ## 2.4 Referensi Utama (untuk Bab Kajian Teori)
