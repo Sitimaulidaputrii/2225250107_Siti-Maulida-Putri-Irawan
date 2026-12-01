@@ -5,7 +5,7 @@ import { ambil, simpan } from './penyimpanan.js';
 
 export const PENGATURAN_BAWAAN = {
   ukuranHuruf: 'normal', // normal | besar | sangat-besar
-  tema: 'sistem', // sistem | terang | gelap
+  tema: 'gelap', // gelap (bawaan: biru malam) | terang | sistem
   kurangiAnimasi: false,
 };
 
@@ -50,4 +50,7 @@ export function terapkanTampilan(p) {
   if (p.tema === 'sistem') delete akar.dataset.theme;
   else akar.dataset.theme = p.tema === 'gelap' ? 'dark' : 'light';
   akar.classList.toggle('kurangi-animasi', !!p.kurangiAnimasi);
+  // Warna bilah status HP mengikuti tema yang benar-benar tampil
+  const gelap = p.tema === 'gelap' || (p.tema === 'sistem' && matchMedia?.('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', gelap ? '#1F2B60' : '#FFFFFF');
 }

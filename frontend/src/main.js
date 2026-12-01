@@ -11,6 +11,7 @@ import { siapkanPendamping } from './components/pendamping.js';
 import { kosongkanKonteks } from './pendamping/konteks.js';
 import { buatRouter, parseRute } from './router.js';
 import { beranda } from './views/beranda.js';
+import { berlatih, contoh, materi } from './views/hub.js';
 import { tentang, tidakDitemukan } from './views/lainnya.js';
 import { modul } from './views/modul.js';
 import { lab } from './views/lab.js';
@@ -31,6 +32,9 @@ konteksDariRute();
 buatRouter(
   {
     beranda,
+    materi,
+    contoh,
+    berlatih,
     modul,
     lab,
     latihan: latihanBebas,

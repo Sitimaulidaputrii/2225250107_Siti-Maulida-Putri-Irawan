@@ -5,10 +5,11 @@
  */
 import { el } from '../dom.js';
 
-export function planet(idModul, { ukuran = 48, label = idModul } = {}) {
+export function planet(idModul, { ukuran = 48, label = idModul, status } = {}) {
   return el('span', {
     class: 'planet',
     'data-modul': idModul,
+    'data-status': status,
     'aria-hidden': 'true',
     style: `--ukuran-planet:${ukuran}px`,
   }, label);

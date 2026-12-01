@@ -6,26 +6,26 @@
  */
 :root {
   /* latar & permukaan */
-  --latar: #dbe9fc;
+  --latar: #cddbf2;
   --kartu: #ffffff;
   --permukaan: #e6f0ff;
   --permukaan-2: #f7faff;
-  --garis: #c9dbf3;
+  --garis: #c2d2ec;
   /* teks */
   --teks: #1d2940;
-  --redup: #4e5d78;
+  --redup: #46546e;
   /* warna utama */
-  --primer: #2a5cc2;
-  --primer-tua: #224ea6;
+  --primer: #2654b3;
+  --primer-tua: #1f4796;
   --primer-lembut: #d9e8ff;
   --primer-teks: #ffffff;
   /* warna bermakna */
-  --suku-x: #1d5ad8;
-  --konstanta: #4e5d78;
-  --balik: #b13a09;
-  --benar: #13733a;
+  --suku-x: #1a50c4;
+  --konstanta: #46546e;
+  --balik: #a3350a;
+  --benar: #11682f;
   --benar-lembut: #e2f5e9;
-  --cek: #8f5400;
+  --cek: #845000;
   --cek-lembut: #fff3d6;
   --stabilo: #fde68a;
   /* bentuk */
@@ -36,52 +36,52 @@
   color-scheme: light;
 }
 
-/* Tema gelap: mengikuti sistem, kecuali siswa memilih "terang" di Pengaturan */
+/* Tema "Biru malam" (bawaan): biru gelap-indigo senada dengan planet utama. Juga dipakai bila sistem gelap. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --latar: #0e1729;
-    --kartu: #15233b;
-    --permukaan: #1b2d4b;
-    --permukaan-2: #13203a;
-    --garis: #2a3f63;
-    --teks: #eaf1ff;
-    --redup: #a7b7d4;
-    --primer: #8ab6ff;
-    --primer-tua: #a9c9ff;
-    --primer-lembut: #1e355c;
-    --primer-teks: #0b1530;
-    --suku-x: #93bbff;
-    --konstanta: #a7b7d4;
-    --balik: #fda674;
-    --benar: #6ee7a0;
-    --benar-lembut: #133628;
-    --cek: #f8cc5a;
-    --cek-lembut: #3a3014;
-    --bayangan: 0 1px 2px rgb(0 0 0 / 0.3);
+    --latar: #141d45;
+    --kartu: #1f2b60;
+    --permukaan: #283770;
+    --permukaan-2: #1a2556;
+    --garis: #36478a;
+    --teks: #eef2ff;
+    --redup: #b6c1e2;
+    --primer: #a3c0ff;
+    --primer-tua: #c0d4ff;
+    --primer-lembut: #2c3f7c;
+    --primer-teks: #0d1640;
+    --suku-x: #a9c6ff;
+    --konstanta: #b6c1e2;
+    --balik: #ffb38e;
+    --benar: #7fe8ab;
+    --benar-lembut: #173f3a;
+    --cek: #f9d06b;
+    --cek-lembut: #3d3420;
+    --bayangan: 0 2px 10px rgb(5 10 40 / 0.35);
     color-scheme: dark;
   }
 }
 /* Tema gelap yang dipilih siswa di Pengaturan */
 :root[data-theme="dark"] {
-  --latar: #0e1729;
-  --kartu: #15233b;
-  --permukaan: #1b2d4b;
-  --permukaan-2: #13203a;
-  --garis: #2a3f63;
-  --teks: #eaf1ff;
-  --redup: #a7b7d4;
-  --primer: #8ab6ff;
-  --primer-tua: #a9c9ff;
-  --primer-lembut: #1e355c;
-  --primer-teks: #0b1530;
-  --suku-x: #93bbff;
-  --konstanta: #a7b7d4;
-  --balik: #fda674;
-  --benar: #6ee7a0;
-  --benar-lembut: #133628;
-  --cek: #f8cc5a;
-  --cek-lembut: #3a3014;
-  --bayangan: 0 1px 2px rgb(0 0 0 / 0.3);
+  --latar: #141d45;
+  --kartu: #1f2b60;
+  --permukaan: #283770;
+  --permukaan-2: #1a2556;
+  --garis: #36478a;
+  --teks: #eef2ff;
+  --redup: #b6c1e2;
+  --primer: #a3c0ff;
+  --primer-tua: #c0d4ff;
+  --primer-lembut: #2c3f7c;
+  --primer-teks: #0d1640;
+  --suku-x: #a9c6ff;
+  --konstanta: #b6c1e2;
+  --balik: #ffb38e;
+  --benar: #7fe8ab;
+  --benar-lembut: #173f3a;
+  --cek: #f9d06b;
+  --cek-lembut: #3d3420;
+  --bayangan: 0 2px 10px rgb(5 10 40 / 0.35);
   color-scheme: dark;
 }
 

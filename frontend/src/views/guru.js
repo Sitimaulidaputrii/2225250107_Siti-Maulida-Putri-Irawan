@@ -8,7 +8,7 @@ import { GalatApi, ambilSesiGuru, panggil, simpanSesiGuru } from '../api.js';
 import { el } from '../dom.js';
 import { NAMA_KESALAHAN } from '../engine/diagnosis.js';
 
-const kembaliBeranda = () => el('a', { href: '#/', class: 'kembali' }, '← Beranda');
+const kembaliBeranda = () => el('a', { href: '#/', class: 'kembali' }, '← Peta galaksi');
 
 function isian(label, atribut) {
   const input = el('input', { class: 'isian', ...atribut });

@@ -49,12 +49,12 @@ export function modul(id, indeksTeks) {
   const info = DAFTAR_MODUL.find((m) => m.id === id);
   const wadah = el('div', { class: 'halaman' }, el('p', { class: 'redup' }, 'Memuat…'));
   if (!info) {
-    wadah.replaceChildren(el('h1', {}, 'Modul tidak ditemukan'), kembali('#/', 'Beranda'));
+    wadah.replaceChildren(el('h1', {}, 'Modul tidak ditemukan'), kembali('#/materi', 'Materi'));
     return wadah;
   }
   Promise.all([muatKonten(id), ambilProgres(id)]).then(([konten, progres]) => {
     if (!konten) {
-      wadah.replaceChildren(kembali('#/', 'Beranda'), el('h1', {}, `${info.id} · ${info.judul}`),
+      wadah.replaceChildren(kembali('#/materi', 'Materi'), el('h1', {}, `${info.id} · ${info.judul}`),
         sungiBerkata({ ekspresi: 'mikir', ukuran: 64 }, el('p', {}, 'Materi modul ini sedang disiapkan. Tunggu ya!')));
       return;
     }
@@ -74,7 +74,7 @@ function ringkasan(konten, progres) {
   const indeksModul = DAFTAR_MODUL.findIndex((m) => m.id === konten.id);
   const modulBerikut = DAFTAR_MODUL[indeksModul + 1];
   return [
-    kembali('#/', 'Beranda'),
+    kembali('#/materi', 'Materi'),
     el('div', { class: 'kepala-modul' },
       planet(konten.id, { ukuran: 60 }),
       el('div', {},

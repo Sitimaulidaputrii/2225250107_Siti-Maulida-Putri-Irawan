@@ -8,7 +8,7 @@ Aplikasi web progresif (PWA) untuk siswa SMP mempelajari **Pertidaksamaan Linear
 ## Fitur
 
 **Untuk siswa**
-- Tampilan **biru pastel** yang lembut, huruf Nunito, dan maskot **Sungi si hamster matematika**. Sungi menyapa, memberi petunjuk, dan menyemangati, tetapi sengaja tidak muncul di layar materi agar siswa tetap fokus.
+- Beranda berupa **Galaxy Map** minimalis: satu planet utama (modul berikutnya) dan empat planet menu (Materi, Contoh, Latihan, Progres) di satu orbit. Tema bawaan **biru malam** (tema terang tetap tersedia), huruf Nunito, dan maskot **Sungi si hamster matematika**. Sungi menyapa, memberi petunjuk, dan menyemangati, tetapi sengaja tidak muncul di layar materi agar siswa tetap fokus.
 - **Model RMT**: setiap modul dibuka dengan kartu **Tujuan · Makna · Alat berpikir** dan ditutup dengan **Bawa pulang** (prinsip umum) serta **jurnal refleksi**. Setiap soal latihan mengikuti siklus **Amati → Kerjakan → Uji → Refleksi** (lihat [dokumen 11](docs/perencanaan/11-model-rmt.md)).
 - **7 modul** (M0 Siap-Siap → M6 Soal Cerita). Konten modul ditulis dalam JSON di `frontend/public/konten/`.
 - **Contoh langkah demi langkah** yang dibuka satu per ketukan, **contoh berpasangan**, serta garis bilangan dan cek substitusi.

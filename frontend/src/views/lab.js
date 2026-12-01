@@ -120,7 +120,7 @@ export function lab() {
   }
 
   return el('div', { class: 'halaman' },
-    el('a', { href: '#/', class: 'kembali' }, '← Beranda'),
+    el('a', { href: '#/materi', class: 'kembali' }, '← Materi'),
     el('h1', {}, 'Lab Garis Bilangan'),
     el('p', { class: 'redup' }, 'Pilih dua bilangan dan sebuah operasi. Tebak tandanya, lalu lihat apa yang terjadi di garis bilangan.'),
     kendali, arena, catatan, kesimpulan);

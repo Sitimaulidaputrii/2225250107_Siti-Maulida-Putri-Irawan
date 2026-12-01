@@ -12,18 +12,22 @@
 ## 6.2 Peta Situs
 
 ```
-Beranda
-├── Siap-Siap (M0)
-├── Belajar
+Beranda (Galaxy Map)
+├── ● Planet utama → modul berikutnya
+├── Materi
+│   ├── M0 Siap-Siap
 │   ├── M1 Mengenal Pertidaksamaan
-│   ├── M2 Garis Bilangan  ── Lab Garis Bilangan (eksplorasi)
+│   ├── M2 Garis Bilangan
 │   ├── M3 Tambah & Kurang
 │   ├── M4 Kali & Bagi  ★
 │   ├── M5 Bentuk Beragam
-│   └── M6 Soal Cerita
-│        (setiap modul: Materi → Contoh → Latihan → Cek Cepat)
-├── Latihan Bebas (acak per level)
-├── Progresku
+│   ├── M6 Soal Cerita
+│   │    (setiap modul: Materi → Contoh → Latihan → Cek Cepat)
+│   └── Lab Garis Bilangan (eksplorasi)
+├── Contoh   (semua contoh bertahap, dikelompokkan per modul)
+├── Latihan  (Latihan Bebas + latihan & Cek Cepat per modul)
+├── Progres
+├── Sungi → Tanya Sungi (juga dari ikon 💬 di semua layar)
 ├── Kartu Aturan (dapat dibuka dari semua layar via ikon "?")
 └── Pengaturan (ukuran huruf, mode gelap, kurangi animasi, gabung kelas)
 
@@ -35,25 +39,30 @@ Dasbor Guru (rute terpisah /guru)
 
 ## 6.3 Wireframe Layar Utama (ponsel, 360 px)
 
-### W1 — Beranda
+### W1 — Beranda: *Galaxy Map*
 ```
 ┌──────────────────────────────┐
-│ PtLSV Space         (?)  (⚙) │
+│ PtLSV Space          (💬)(?) │
 ├──────────────────────────────┤
-│ Halo, Nadia 👋               │
-│ Lanjutkan: M4 Kali & Bagi    │
-│ ▓▓▓▓▓▓▓░░░  Level 3          │
-│ [  Lanjutkan belajar  ]      │
-├──────────────────────────────┤
-│ ○ Siap-Siap          ✔       │
-│ ○ M1 Mengenal        ✔       │
-│ ○ M2 Garis Bilangan  ✔       │
-│ ○ M3 Tambah & Kurang ✔       │
-│ ● M4 Kali & Bagi     ◐       │
-│ ○ M5 Bentuk Beragam          │
-│ ○ M6 Soal Cerita             │
+│          Halo! 👋            │
+│ Pilih planet untuk menjelajah│
+│   (📘)  · · · · · ·  (🧩)    │
+│ Materi ·  ╭──────╮  · Contoh │
+│       ·   │LANJUT│   ·       │
+│       ·   │  M2  │◜  ·       │  ← cincin = kemajuan
+│       ·   ╰──────╯   ·       │
+│   (⭐)  · · · · · ·  (✏️)    │
+│ Progres              Latihan │
+│                              │
+│  (🐹 Butuh bantuan? Tanya aku!)│
+│ ⚙️ Pengaturan · Tentang · Guru│
 └──────────────────────────────┘
 ```
+- **Satu planet utama** di tengah = modul berikutnya (ketuk → ringkasan modul). Cincin hijau di sekelilingnya menunjukkan kemajuan keseluruhan.
+- **Empat planet menu** di **satu jalur orbit**: Materi (rute M0–M6 + Lab), Contoh (semua contoh bertahap), Latihan (Latihan Bebas + latihan & Cek Cepat tiap modul), Progres.
+- **Sungi** di bawah peta membuka Tanya Sungi.
+- Animasi ringan saja: garis orbit bergeser sangat pelan dan planet muncul sekali saat halaman dibuka. Keduanya mati bila *Kurangi animasi* aktif.
+- Setiap halaman planet memakai kepala yang sama: tautan "← Peta galaksi", planet kecil berwarna menu tersebut, judul, dan satu baris keterangan.
 
 ### W2 — Contoh Bertahap
 ```
@@ -183,21 +192,21 @@ Nada umpan balik: positif, spesifik, tanpa kata "SALAH" berukuran besar, tanpa s
 |--------|-----------|
 | Huruf antarmuka | **Nunito** (bulat, ramah, mudah dibaca), disimpan di dalam aplikasi agar tetap tampil *offline*; 17 px dasar, ≥ 20 px untuk baris aljabar |
 | Huruf matematika | HTML + Unicode dengan warna bermakna (komponen `tampilMatematika`) |
-| Warna latar | Biru pastel `#DBE9FC` bergradasi ke ungu muda, dengan hiasan luar angkasa statis yang samar (bintang kecil, satu planet, satu bulan) di tepi layar dan di belakang kartu; hiasan hanya memakai warna yang lebih terang dari latar agar kontras teks tidak turun. Kartu putih bersudut membulat (18 px) dengan bayangan lembut |
+| Warna latar | Biru pastel kalem `#CDDBF2` (tidak terlalu terang agar tidak silau) bergradasi ke ungu muda, dengan hiasan luar angkasa statis yang samar (bintang kecil, satu planet, satu bulan) di tepi layar dan di belakang kartu; hiasan hanya memakai warna yang lebih terang dari latar agar kontras teks tidak turun. Kartu putih bersudut membulat (18 px) dengan bayangan lembut |
 | Permukaan sekunder | Biru pastel `#E6F0FF` (panel rumus, cek substitusi) |
-| Teks | Biru gelap `#1D2940`; teks pendukung `#4E5D78` (kontras ≥ 4,5 : 1 di semua latar) |
-| Warna primer (tombol) | Biru `#2A5CC2` dengan teks putih; tombol berbentuk kapsul |
-| Suku x | Biru `#1D5AD8` |
-| Konstanta | Abu kebiruan `#4E5D78` |
-| **Tanda dibalik** | Oranye `#B13A09` + ikon ⇄ (tidak hanya warna, demi siswa buta warna) |
-| Benar / Perlu dicek | Hijau `#13733A` / Kuning tua `#8F5400` (hindari merah besar) |
+| Teks | Biru gelap `#1D2940`; teks pendukung `#46546E` (kontras ≥ 4,5 : 1 di semua latar) |
+| Warna primer (tombol) | Biru `#2654B3` dengan teks putih; tombol berbentuk kapsul |
+| Suku x | Biru `#1A50C4` |
+| Konstanta | Abu kebiruan `#46546E` |
+| **Tanda dibalik** | Oranye `#A3350A` + ikon ⇄ (tidak hanya warna, demi siswa buta warna) |
+| Benar / Perlu dicek | Hijau `#11682F` / Kuning tua `#845000` (hindari merah besar) |
 | Stabilo | Kuning `#FDE68A` |
-| Planet modul | Setiap modul punya "planet" pastel sendiri (M0 kuning, M1 merah muda, M2 mint, M3 biru, M4 jingga muda, M5 ungu muda, M6 toska) yang dihubungkan garis rute putus-putus di beranda. Warna ini **hanya penanda navigasi** (beranda, ringkasan modul, Progresku) dan **tidak dipakai di layar materi/latihan**, sehingga tidak bertabrakan dengan warna bermakna matematika. Teks di atas planet selalu biru gelap (kontras ≥ 7 : 1) |
-| Kartu "Lanjutkan perjalananmu" | Satu-satunya kartu berwarna penuh (gradasi biru → ungu, teks putih, kontras ≥ 4,5 : 1) agar langkah berikutnya paling mudah ditemukan; modul berikutnya ditandai 🚀 di daftar |
+| Planet | **Hanya aksen.** Satu planet utama (gradasi biru → ungu) dan empat planet menu berwarna pastel yang serasi (Materi ungu muda, Contoh mint, Latihan jingga muda, Progres kuning muda). Lencana modul berwarna **menurut status** (biru muda = belum, mint = selesai, gradasi biru = berikutnya), bukan satu warna per modul, agar tidak terlalu ramai. Warna ini tidak dipakai di layar materi/latihan, sehingga tidak bertabrakan dengan warna bermakna matematika |
+| Latar | Gradasi biru pastel dengan bintang kecil yang samar; planet dekoratif besar di latar dihapus agar planet di peta menjadi satu-satunya fokus |
 | Ikon | Garis sederhana, satu set (mis. Lucide), tanpa ilustrasi dekoratif |
 | Jarak | Kelipatan 8 px; ruang kosong cukup antar baris aljabar |
 
-Mode gelap memakai palet yang sama dengan kecerahan disesuaikan; kontras tetap ≥ 4.5:1.
+**Tema bawaan: "Biru malam".** Latar biru gelap-indigo bergradasi (`#131C44` → `#221D52`) dengan bintang samar, senada dengan planet utama; kartu `#1F2B60`, teks `#EEF2FF`, teks pendukung `#B6C1E2`. Warna bermakna dipertahankan dalam versi terang: suku x `#A9C6FF`, tanda dibalik `#FFB38E`, benar `#7FE8AB`, perlu dicek `#F9D06B`. Semua pasangan teks/latar ≥ 5,4 : 1. Tabel di atas adalah palet tema **Terang**, yang tetap dapat dipilih di Pengaturan (Tema: Biru malam / Terang / Ikuti HP).
 
 ### Maskot "Sungi"
 

@@ -1,4 +1,5 @@
 /** Halaman alat: Latihan Bebas, Progresku, Pengaturan. */
+import { kepalaHalaman } from '../components/kepala.js';
 import { planet } from '../components/planet.js';
 import { latihan } from '../components/latihan.js';
 import { el } from '../dom.js';
@@ -11,7 +12,7 @@ import { muatKonten } from './modul.js';
 import { bagianKelas } from './kelas.js';
 import { sungiBerkata } from '../components/maskot.js';
 
-const kembali = () => el('a', { href: '#/', class: 'kembali' }, '← Beranda');
+const kembali = () => el('a', { href: '#/', class: 'kembali' }, '← Peta galaksi');
 
 // ------------------------------------------------------------- latihan bebas
 
@@ -25,7 +26,8 @@ const LEVEL = [
 export function latihanBebas(levelTeks) {
   const level = Number(levelTeks);
   if (!LEVEL.some((l) => l.level === level)) {
-    return el('div', { class: 'halaman' }, kembali(),
+    return el('div', { class: 'halaman' },
+      el('a', { href: '#/berlatih', class: 'kembali' }, '← Latihan'),
       el('h1', {}, 'Latihan Bebas'),
       el('p', { class: 'redup' }, 'Soal acak tanpa batas untuk menguji pemahamanmu. Pilih level:'),
       el('ul', { class: 'daftar-bagian' }, ...LEVEL.map((l) =>
@@ -57,7 +59,8 @@ export function ringkasKesalahan(percobaan) {
 }
 
 export function progres() {
-  const wadah = el('div', { class: 'halaman' }, kembali(), el('h1', {}, 'Progresku'), el('p', { class: 'redup' }, 'Memuat…'));
+  const kepala = () => kepalaHalaman('progres', 'Jejak perjalanan belajarmu.');
+  const wadah = el('div', { class: 'halaman' }, kepala(), el('p', { class: 'redup' }, 'Memuat…'));
   const tersedia = DAFTAR_MODUL.filter((m) => m.tersedia);
   Promise.all([
     Promise.all(tersedia.map((m) => Promise.all([muatKonten(m.id), ambilProgres(m.id)]))),
@@ -66,7 +69,7 @@ export function progres() {
   ]).then(([data, percobaan, jurnal]) => {
     const benar = percobaan.filter((p) => p.benar).length;
     const kesalahan = ringkasKesalahan(percobaan);
-    wadah.replaceChildren(kembali(), el('h1', {}, 'Progresku'),
+    wadah.replaceChildren(kepala(),
       el('div', { class: 'kartu skor skor-progres' },
         el('span', { class: 'skor-ikon', 'aria-hidden': 'true' }, '⭐'),
         el('p', { class: 'skor-angka' }, `${benar} / ${percobaan.length}`),
@@ -127,7 +130,7 @@ export function pengaturan() {
         el('h2', {}, 'Tampilan'),
         grupPilihan('Ukuran huruf', [['normal', 'Normal'], ['besar', 'Besar'], ['sangat-besar', 'Sangat besar']], p.ukuranHuruf,
           (v) => simpanPengaturan({ ukuranHuruf: v })),
-        grupPilihan('Tema', [['sistem', 'Ikuti HP'], ['terang', 'Terang'], ['gelap', 'Gelap']], p.tema,
+        grupPilihan('Tema', [['gelap', 'Biru malam'], ['terang', 'Terang'], ['sistem', 'Ikuti HP']], p.tema,
           (v) => simpanPengaturan({ tema: v })),
         grupPilihan('Animasi', [['normal', 'Normal'], ['kurangi', 'Kurangi']], p.kurangiAnimasi ? 'kurangi' : 'normal',
           (v) => simpanPengaturan({ kurangiAnimasi: v === 'kurangi' }))),

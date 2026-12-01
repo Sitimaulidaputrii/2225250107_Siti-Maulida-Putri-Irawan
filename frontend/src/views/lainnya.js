@@ -9,7 +9,7 @@ export function tentang() {
     .catch(() => (status.textContent = 'tidak terhubung — aplikasi tetap bisa dipakai offline'));
 
   return el('div', { class: 'halaman' },
-    el('a', { href: '#/', class: 'kembali' }, '← Beranda'),
+    el('a', { href: '#/', class: 'kembali' }, '← Peta galaksi'),
     el('h1', {}, 'Tentang'),
     el('p', {}, 'PtLSV Space membantu siswa SMP memahami pertidaksamaan linear satu variabel, ',
       'terutama kapan tanda pertidaksamaan harus dibalik.'),
