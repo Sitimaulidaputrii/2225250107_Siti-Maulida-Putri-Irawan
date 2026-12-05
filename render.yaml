@@ -1,0 +1,19 @@
+# Cetak biru deploy di Render (https://render.com) — dokumen 10.
+# Render membaca file ini dari GitHub: Dashboard → New → Blueprint → pilih repositori.
+# Satu layanan web = aplikasi (hasil build Vite) + API FastAPI, dibangun dari Dockerfile.
+services:
+  - type: web
+    name: ptlsv-space
+    runtime: docker
+    plan: free
+    region: singapore          # paling dekat dengan Indonesia
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/kesehatan
+    autoDeploy: true           # setiap push ke main → deploy ulang otomatis
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true    # dibuat acak otomatis oleh Render
+      - key: DATABASE_URL
+        sync: false            # diisi sendiri: alamat PostgreSQL dari Neon/Supabase
+      - key: GEMINI_API_KEY
+        sync: false            # diisi sendiri (opsional): kunci Gemini untuk Tanya Sungi

@@ -40,6 +40,23 @@ docs/             Perencanaan & instrumen penelitian
 Dockerfile        Satu image frontend + backend untuk deployment
 ```
 
+## Membuka dari HP (satu jaringan dengan laptop)
+
+1. Sambungkan laptop dan HP ke **Wi-Fi rumah atau hotspot HP yang sama** (bukan Wi-Fi umum, kos, atau kampus).
+2. **Sekali saja per jaringan**, klik dua kali **`izinkan-akses-hp.bat`** dan pilih **Yes** saat Windows meminta izin Administrator, lalu ketik **Y**. Skrip ini menandai jaringan sebagai *Private* dan membuka port 8000 hanya untuk perangkat di jaringan yang sama.
+3. Klik dua kali **`jalankan.bat`** (atau `.\jalankan.ps1` di PowerShell). Jendela akan menampilkan alamat seperti:
+   ```
+   Di laptop ini :  http://localhost:8000
+   Dari HP       :  http://192.168.x.x:8000
+   ```
+4. Di HP, buka browser (Chrome) dan ketik alamat **Dari HP**. Biarkan jendela server tetap terbuka selama dipakai; tutup atau tekan Ctrl+C untuk berhenti.
+
+Catatan:
+- Alamat IP bisa berubah bila laptop pindah jaringan; selalu pakai alamat yang ditampilkan `jalankan.bat`.
+- Setelah mengubah kode frontend, jalankan `.\jalankan.ps1 -Build` agar tampilan dibangun ulang.
+- Lewat alamat `http://192.168…`, aplikasi **bisa dipakai** di HP tetapi **belum bisa diinstal** dan belum bisa *offline*, karena itu butuh HTTPS. Untuk itu aplikasi perlu di-*deploy* (lihat [panduan deployment](docs/perencanaan/10-instalasi-dan-deployment.md)).
+- Bila HP tetap tidak bisa membuka: pastikan satu jaringan, alamat IP benar, dan jendela server masih berjalan. Beberapa Wi-Fi umum memblokir komunikasi antarperangkat (*client isolation*); gunakan hotspot HP.
+
 ## Menjalankan untuk Pengembangan (Windows / PowerShell)
 
 Prasyarat: Python 3.12+, Node.js LTS, Git.
@@ -51,7 +68,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 copy .env.example .env          # lalu isi SECRET_KEY (dan GEMINI_API_KEY bila ingin Tanya Sungi)
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 Dokumentasi API: http://localhost:8000/docs
 
@@ -61,7 +78,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Buka http://localhost:5173. Permintaan `/api` otomatis diteruskan ke backend.
+Buka http://localhost:5173 (dari HP: `http://<IP-laptop>:5173`, alamatnya ditampilkan Vite sebagai *Network*). Permintaan `/api` otomatis diteruskan ke backend.
 
 ## Perintah Penting
 

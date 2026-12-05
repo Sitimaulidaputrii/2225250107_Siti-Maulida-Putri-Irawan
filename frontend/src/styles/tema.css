@@ -649,3 +649,7 @@ body::before {
   :root:not([data-theme="light"]) .orbit ellipse { stroke: color-mix(in srgb, var(--primer) 40%, transparent); }
 }
 :root[data-theme="dark"] .planet-menu-label { background: transparent; }
+
+/* Kata yang bisa ditandai (stabilo) di soal cerita: area sentuh lebih tinggi tanpa merusak alur teks */
+.kata { position: relative; }
+.kata::after { content: ''; position: absolute; inset: -7px -2px; }

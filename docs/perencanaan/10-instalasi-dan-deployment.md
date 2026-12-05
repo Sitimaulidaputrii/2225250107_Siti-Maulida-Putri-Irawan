@@ -19,7 +19,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 copy .env.example .env      # lalu isi SECRET_KEY
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 # Dokumentasi API: http://localhost:8000/docs
 ```
 
@@ -37,7 +37,7 @@ pip install sympy jsonschema
 python tools/validasi_soal.py frontend/public/konten/soal-L*.json
 ```
 
-**Menguji di HP Android pada jaringan Wi-Fi yang sama:** jalankan `npm run dev -- --host`, buka alamat IP laptop di Chrome HP. *Catatan:* fitur instal & *service worker* memerlukan HTTPS (kecuali `localhost`); untuk uji instal di HP gunakan versi yang sudah di-*deploy* atau terowongan HTTPS (mis. Cloudflare Tunnel / ngrok).
+**Menguji di HP pada jaringan Wi-Fi/hotspot yang sama:** klik dua kali `izinkan-akses-hp.bat` sekali per jaringan (membuka firewall untuk jaringan lokal), lalu `jalankan.bat`, kemudian buka alamat "Dari HP" yang ditampilkan di Chrome HP. Server Vite (`npm run dev`) juga sudah melayani jaringan lokal (`server.host: true`) di port 5173. Penjelasan lengkap ada di README bagian *Membuka dari HP*. *Catatan:* fitur instal & *service worker* memerlukan HTTPS (kecuali `localhost`); untuk uji instal di HP gunakan versi yang sudah di-*deploy* atau terowongan HTTPS (mis. Cloudflare Tunnel / ngrok).
 
 ## 10.3 Pilihan Deployment
 
@@ -74,6 +74,22 @@ docker run -p 8000:8000 -e SECRET_KEY="<teks acak 48 karakter>" -e GEMINI_API_KE
 Hampir semua layanan hosting (Render, Railway, Fly.io, VPS) dapat menjalankan image ini langsung dari repositori GitHub. Basis data SQLite disimpan di volume `/data`; pastikan layanan yang dipilih menyediakan **disk permanen**, atau gunakan PostgreSQL.
 
 **Basis data:** SQLite cukup untuk uji coba 1–2 kelas. Jika host tidak menyimpan file secara permanen (beberapa layanan gratis menghapus disk saat *restart*), gunakan PostgreSQL terkelola (mis. Neon, Supabase, atau PostgreSQL dari layanan host). Untuk PostgreSQL, tambahkan `psycopg[binary]` ke `backend/requirements.txt` dan isi `DATABASE_URL=postgresql+psycopg://user:sandi@host:5432/tandatepat`.
+
+### Langkah Deploy yang Disarankan: Render + Neon (gratis)
+
+Render menjalankan aplikasi (dibangun dari `Dockerfile` sesuai `render.yaml`); Neon menyimpan data guru & siswa secara permanen (PostgreSQL). Penyimpanan file di Render gratis **tidak permanen**, jadi basis data **harus** di luar Render.
+
+1. **Basis data (Neon).** Daftar di https://neon.tech (bisa masuk dengan akun GitHub) → *Create project* → region **Asia Pacific (Singapore)** → salin *connection string* (`postgresql://…neon.tech/neondb?sslmode=require`).
+   *Alternatif Supabase:* https://supabase.com → *New project* → region Singapore → *Connect* → salin **Session pooler** (bukan *Direct connection*, karena Render tidak mendukung IPv6).
+2. **Aplikasi (Render).** Daftar di https://render.com dengan akun GitHub → *New* → **Blueprint** → pilih repositori ini → Render membaca `render.yaml`.
+3. Saat diminta, isi **`DATABASE_URL`** dengan alamat dari langkah 1 dan **`GEMINI_API_KEY`** dengan kunci Gemini (boleh dikosongkan bila Tanya Sungi tidak dipakai). `SECRET_KEY` dibuat otomatis.
+4. Klik *Apply*. Build pertama ±5–10 menit. Setelah status **Live**, aplikasi tersedia di `https://ptlsv-space.onrender.com` (atau nama serupa).
+5. Uji: buka `/api/kesehatan` (harus `{"status":"ok"}`), lalu buka aplikasi di HP dan coba **Instal**.
+
+Catatan:
+- Paket gratis Render **tertidur** setelah ±15 menit tanpa pengunjung; kunjungan berikutnya menunggu ±30–60 detik. Untuk uji coba di kelas, buka aplikasi beberapa menit sebelum pelajaran dimulai.
+- Setiap `git push` ke cabang `main` memicu deploy ulang otomatis.
+- Kunci rahasia (`SECRET_KEY`, `DATABASE_URL`, `GEMINI_API_KEY`) hanya diisi di dasbor Render, **tidak** di GitHub.
 
 ## 10.4 Cara Siswa Menginstal Aplikasi (tanpa Play Store / App Store)
 

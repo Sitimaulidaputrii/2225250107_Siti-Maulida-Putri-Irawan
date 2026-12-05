@@ -9,9 +9,14 @@ export default defineConfig({
     __VERSI_APLIKASI__: JSON.stringify(paket.version),
   },
   server: {
+    // host: true → dapat dibuka dari HP di jaringan yang sama (http://<IP-laptop>:5173)
+    host: true,
+    port: 5173,
+    strictPort: true,
     // Saat pengembangan, permintaan /api diteruskan ke FastAPI.
     proxy: { '/api': 'http://localhost:8000' },
   },
+  preview: { host: true, port: 4173 },
   plugins: [
     VitePWA({
       registerType: 'prompt', // tampilkan "Versi baru tersedia" alih-alih muat ulang paksa
