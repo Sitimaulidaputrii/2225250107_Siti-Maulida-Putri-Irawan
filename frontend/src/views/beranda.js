@@ -3,6 +3,7 @@
  * satu planet utama (modul berikutnya) di tengah, empat planet menu di satu jalur orbit,
  * dan Sungi sebagai pendamping. Dekorasi hanya aksen; teks dibuat sesedikit mungkin.
  */
+import { FITUR_GURU } from '../fitur.js';
 import { el } from '../dom.js';
 import { DAFTAR_MODUL } from '../modul.js';
 import { ambilProgres } from '../penyimpanan.js';
@@ -169,6 +170,6 @@ export function beranda() {
     kartuInstal(),
     el('p', { class: 'kaki' },
       el('a', { href: '#/pengaturan' }, '⚙️ Pengaturan'), ' · ',
-      el('a', { href: '#/tentang' }, 'Tentang'), ' · ',
-      el('a', { href: '#/guru' }, 'Untuk guru')));
+      el('a', { href: '#/tentang' }, 'Tentang'),
+      ...(FITUR_GURU ? [' · ', el('a', { href: '#/guru' }, 'Untuk guru')] : [])));
 }

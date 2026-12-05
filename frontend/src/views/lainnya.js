@@ -1,12 +1,20 @@
+import { FITUR_GURU } from '../fitur.js';
 import { el } from '../dom.js';
 import { maskot } from '../components/maskot.js';
 
 export function tentang() {
   const status = el('span', {}, 'memeriksa…');
-  fetch('/api/kesehatan')
-    .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((d) => (status.textContent = `terhubung (v${d.versi})`))
-    .catch(() => (status.textContent = 'tidak terhubung — aplikasi tetap bisa dipakai offline'));
+  if (FITUR_GURU) {
+    fetch('/api/kesehatan')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => (status.textContent = `terhubung (v${d.versi})`))
+      .catch(() => (status.textContent = 'tidak terhubung — aplikasi tetap bisa dipakai offline'));
+  } else {
+    fetch('/api/pendamping/status')
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => (status.textContent = d.aktif ? 'aktif' : 'belum diaktifkan'))
+      .catch(() => (status.textContent = 'perlu internet'));
+  }
 
   return el('div', { class: 'halaman' },
     el('a', { href: '#/', class: 'kembali' }, '← Peta galaksi'),
@@ -14,7 +22,8 @@ export function tentang() {
     el('p', {}, 'PtLSV Space membantu siswa SMP memahami pertidaksamaan linear satu variabel, ',
       'terutama kapan tanda pertidaksamaan harus dibalik.'),
     el('p', {}, 'Versi aplikasi: ', el('strong', {}, __VERSI_APLIKASI__)),
-    el('p', {}, 'Server: ', status),
+    el('p', {}, FITUR_GURU ? 'Server: ' : 'Tanya Sungi: ', status),
+    FITUR_GURU ? null : el('p', { class: 'redup' }, 'Aplikasi ini untuk siswa. Kemajuan belajarmu tersimpan di perangkat ini saja.'),
   );
 }
 

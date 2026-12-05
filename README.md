@@ -19,7 +19,7 @@ Aplikasi web progresif (PWA) untuk siswa SMP mempelajari **Pertidaksamaan Linear
 - **Latihan Bebas** (soal acak tanpa batas), **Progresku**, **Kartu Aturan** (tombol ?), dan **Pengaturan** (ukuran huruf, tema gelap, kurangi animasi).
 - Tanpa email atau data pribadi. Bergabung ke kelas cukup dengan kode kelas, nama panggilan, dan PIN.
 
-**Untuk guru dan peneliti**
+**Untuk guru dan peneliti** *(nonaktif di mode khusus siswa; aktifkan dengan `VITE_FITUR_GURU=1` + server)*
 - **Dasbor guru** (`#/guru`) untuk membuat kelas dan melihat tabel siswa (level, akurasi, petunjuk, kesalahan utama) serta distribusi kesalahan.
 - Pengaturan per kelas untuk menyalakan/mematikan **prompt penjelasan diri**, **instrumen beban kognitif** (Paas & Leppink), dan **Tanya Sungi**.
 - **Ekspor CSV anonim** (kode pseudonim), lalu diolah dengan `tools/analisis/analisis_data.py`.
@@ -106,6 +106,6 @@ docker build -t ptlsv-space .
 docker run -p 8000:8000 -e SECRET_KEY="<acak>" -v ptlsv-space-data:/data ptlsv-space
 ```
 
-**Netlify + Render:** tampilan di Netlify (`netlify.toml`), server & basis data di Render + Neon (`render.yaml`). Langkah lengkap di dokumen 10.
+**Netlify (khusus siswa, disarankan):** aplikasi + Tanya Sungi (Netlify Function) cukup di Netlify; isi `GEMINI_API_KEY` di pengaturan Netlify. Fitur guru dapat diaktifkan lagi dengan server Render + Neon (`render.yaml`) serta `API_URL` dan `VITE_FITUR_GURU=1`. Langkah lengkap di dokumen 10.
 
 Agar dapat diinstal di HP, aplikasi harus diakses lewat **HTTPS**. Lihat [panduan deployment](docs/perencanaan/10-instalasi-dan-deployment.md).

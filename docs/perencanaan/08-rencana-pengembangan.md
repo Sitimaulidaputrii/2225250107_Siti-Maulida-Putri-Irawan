@@ -72,7 +72,7 @@ Sesuaikan dengan kalender akademik sekolah (hindari minggu ujian/libur).
 | Tampilan & pendamping AI | ✅ Selesai | Tema biru pastel bertema luar angkasa, maskot Sungi, nama **PtLSV Space**; **Tanya Sungi** (Gemini) dengan konteks soal, tanpa membocorkan jawaban, dapat dimatikan guru |
 | Model RMT | ✅ Selesai | Kartu MLE (tujuan, makna, alat berpikir), siklus Amati → Kerjakan → Uji → Refleksi, Bawa pulang + jurnal refleksi, Sungi sebagai mediator MLE (dokumen 11) |
 | Perangkat uji coba (minggu 12–16) | ✅ Disiapkan | Instrumen di [docs/instrumen/](../instrumen/README.md), skrip analisis di `tools/analisis/` |
-| Deploy ke hosting | ⏳ Menunggu | Perlu akun hosting milik peneliti; `Dockerfile` siap |
+| Deploy ke hosting | ⏳ Menunggu | Mode khusus siswa siap untuk Netlify (`netlify.toml`, Tanya Sungi sebagai Netlify Function); server guru opsional (`render.yaml`). Perlu akun Netlify milik peneliti |
 | Wawancara tambahan, validasi ahli, uji coba di sekolah | ⏳ Menunggu | Kegiatan lapangan oleh peneliti |
 
 ## 8.7 Alur Kerja Git

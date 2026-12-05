@@ -324,5 +324,6 @@ Aplikasi (konteks: soal, kunci, langkah dari mesin JS) ──► FastAPI /api/pe
 - **Akurasi:** kunci jawaban dan langkah dihitung mesin matematika aplikasi lalu dikirim sebagai fakta,
   sehingga Sungi tidak menghitung sendiri. Jawaban AI tetap bisa keliru; aplikasi menampilkan peringatan itu.
 - Jawaban ditampilkan sebagai teks biasa (bukan HTML) sehingga tidak dapat menyisipkan kode.
+- **Mode khusus siswa (Netlify):** endpoint yang sama (`/api/pendamping/status`, `/api/pendamping/tanya`) dilayani Netlify Function `frontend/netlify/functions/pendamping.mjs` dengan logika di `frontend/netlify/sungi-inti.mjs`. Instruksinya diuji otomatis agar sama persis dengan `backend/app/pendamping.py`. Batas pemakaian di versi ini berlaku per instans fungsi (pengaman kasar), dan sakelar guru per kelas tidak berlaku karena tidak ada basis data.
 - **Catatan penelitian:** karena pesan siswa dikirim ke layanan pihak ketiga (Google), sebutkan hal ini
   dalam surat persetujuan orang tua/sekolah. Guru dapat mematikan fitur per kelas (mis. untuk kelas kontrol).

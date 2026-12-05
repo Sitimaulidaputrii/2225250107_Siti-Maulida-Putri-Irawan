@@ -17,6 +17,7 @@ import { modul } from './views/modul.js';
 import { lab } from './views/lab.js';
 import { latihanBebas, pengaturan, progres } from './views/alat.js';
 import { dasborGuru } from './views/guru.js';
+import { FITUR_GURU } from './fitur.js';
 import { ambilPengaturan, terapkanTampilan } from './pengaturan.js';
 import { mulaiSinkronOtomatis, sinkronNanti } from './sync.js';
 
@@ -40,7 +41,7 @@ buatRouter(
     latihan: latihanBebas,
     progres,
     pengaturan,
-    guru: dasborGuru,
+    ...(FITUR_GURU ? { guru: dasborGuru } : {}),
     tentang,
     tidakDitemukan,
   },
@@ -48,8 +49,10 @@ buatRouter(
 );
 
 // --- Sinkron data ke server (bila siswa tergabung ke kelas) ---
-mulaiSinkronOtomatis();
-window.addEventListener('percobaan-baru', () => sinkronNanti());
+if (FITUR_GURU) {
+  mulaiSinkronOtomatis();
+  window.addEventListener('percobaan-baru', () => sinkronNanti());
+}
 
 // --- Status jaringan ---
 const lencana = document.getElementById('status-jaringan');

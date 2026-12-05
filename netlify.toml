@@ -1,7 +1,7 @@
-# Deploy tampilan aplikasi (PWA) di Netlify — dokumen 10.
-# Netlify hanya menyajikan file statis; server Python (FastAPI) berjalan di tempat lain (mis. Render).
-# Permintaan /api/* diteruskan ke server itu lewat _redirects yang dibuat saat build dari variabel API_URL,
-# sehingga aplikasi tetap satu alamat (tanpa masalah CORS).
+# Deploy PtLSV Space di Netlify — dokumen 10.
+# Mode bawaan: KHUSUS SISWA. Cukup Netlify: tampilan (PWA) + Tanya Sungi (Netlify Function).
+# Opsional (fitur guru/kelas): jalankan server FastAPI di tempat lain (mis. Render), lalu isi
+# API_URL dan VITE_FITUR_GURU=1 — /api/* akan diteruskan ke server itu lewat _redirects.
 [build]
   base = "frontend"
   command = "npm run build && node scripts/netlify-redirects.mjs"
@@ -9,6 +9,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Tanya Sungi berjalan sebagai Netlify Function (lihat frontend/netlify/functions/pendamping.mjs).
+# Isi GEMINI_API_KEY di Site configuration → Environment variables (jangan di GitHub).
+[functions]
+  directory = "netlify/functions"
 
 # Service worker & manifest harus selalu diperiksa ulang agar versi baru cepat sampai ke HP siswa
 [[headers]]

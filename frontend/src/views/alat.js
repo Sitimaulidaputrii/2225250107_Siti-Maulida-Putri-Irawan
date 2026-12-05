@@ -1,4 +1,5 @@
 /** Halaman alat: Latihan Bebas, Progresku, Pengaturan. */
+import { FITUR_GURU } from '../fitur.js';
 import { kepalaHalaman } from '../components/kepala.js';
 import { planet } from '../components/planet.js';
 import { latihan } from '../components/latihan.js';
@@ -134,7 +135,11 @@ export function pengaturan() {
           (v) => simpanPengaturan({ tema: v })),
         grupPilihan('Animasi', [['normal', 'Normal'], ['kurangi', 'Kurangi']], p.kurangiAnimasi ? 'kurangi' : 'normal',
           (v) => simpanPengaturan({ kurangiAnimasi: v === 'kurangi' }))),
-      bagianKelas());
+      FITUR_GURU
+        ? bagianKelas()
+        : el('section', { class: 'kartu' },
+          el('h2', {}, 'Data belajarmu'),
+          el('p', { class: 'redup' }, 'Kemajuan, jawaban, dan jurnal refleksimu tersimpan di HP ini saja. Data tidak dikirim ke mana pun.')));
   });
   return wadah;
 }
