@@ -12,6 +12,7 @@ import { kosongkanKonteks } from './pendamping/konteks.js';
 import { buatRouter, parseRute } from './router.js';
 import { beranda } from './views/beranda.js';
 import { berlatih, contoh, materi } from './views/hub.js';
+import { rekap } from './views/rekap.js';
 import { tentang, tidakDitemukan } from './views/lainnya.js';
 import { modul } from './views/modul.js';
 import { lab } from './views/lab.js';
@@ -36,6 +37,7 @@ buatRouter(
     materi,
     contoh,
     berlatih,
+    rekap,
     modul,
     lab,
     latihan: latihanBebas,

@@ -129,6 +129,23 @@ export async function catatSkala(data) {
   await simpan('skalaBeban', daftar);
 }
 
+export const ambilSemuaSkala = () => ambil('skalaBeban', []);
+
+// --------------------------------------------------------- identitas untuk berkas hasil (mode siswa)
+
+/** ID acak tetap untuk perangkat ini (tidak berisi data pribadi), dipakai sebagai dasar kode pseudonim. */
+export async function ambilIdPerangkat() {
+  let id = await ambil('idPerangkat', null);
+  if (!id) {
+    id = idAcak();
+    await simpan('idPerangkat', id);
+  }
+  return id;
+}
+
+export const ambilIdentitas = () => ambil('identitasSiswa', null);
+export const simpanIdentitas = (v) => simpan('identitasSiswa', v);
+
 export async function ambilSkalaBelumTerkirim() {
   return (await ambil('skalaBeban', [])).filter((s) => !s.tersinkron);
 }

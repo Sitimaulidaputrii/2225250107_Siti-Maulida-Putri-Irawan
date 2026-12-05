@@ -86,6 +86,8 @@ Mode bawaan aplikasi adalah **khusus siswa**: tanpa dasbor guru, gabung kelas, d
 
 Data belajar setiap siswa tersimpan di HP-nya sendiri (IndexedDB) dan tidak dikirim ke mana pun, kecuali pertanyaan Tanya Sungi yang dikirim ke Gemini tanpa identitas.
 
+**Melihat hasil belajar siswa (tanpa server):** siswa menekan **Progres → Kirim hasilku ke guru** (berkas `hasil-<kelas>-<nama>-<tanggal>.json` lewat WhatsApp/Drive/unduh); guru membuka **`/#/rekap`** dan memuat semua berkas → tabel siswa, distribusi kesalahan, beban kognitif, jurnal, dan ekspor CSV (kolom sama dengan dasbor guru, kode pseudonim). Berkas diolah di browser guru saja. Panduan kelas: instrumen 07 §4a.
+
 **Mengaktifkan kembali fitur guru (opsional, untuk pengumpulan data penelitian):** jalankan server FastAPI + basis data (langkah Render + Neon di bawah), lalu di Netlify tambahkan `API_URL` = alamat server dan `VITE_FITUR_GURU` = `1`, kemudian deploy ulang. `/api/*` akan diteruskan ke server itu; menu *Untuk guru* dan *Gabung kelas* muncul kembali.
 
 ### (Opsional) Server Guru: Render + Neon (gratis)

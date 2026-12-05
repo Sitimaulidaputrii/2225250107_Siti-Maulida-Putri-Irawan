@@ -1,5 +1,6 @@
 /** Halaman alat: Latihan Bebas, Progresku, Pengaturan. */
 import { FITUR_GURU } from '../fitur.js';
+import { formIdentitas, kartuKirimHasil } from '../components/kirimHasil.js';
 import { kepalaHalaman } from '../components/kepala.js';
 import { planet } from '../components/planet.js';
 import { latihan } from '../components/latihan.js';
@@ -8,7 +9,7 @@ import { statusAwal } from '../engine/adaptif.js';
 import { NAMA_KESALAHAN } from '../engine/diagnosis.js';
 import { DAFTAR_MODUL } from '../modul.js';
 import { ambilPengaturan, simpanPengaturan } from '../pengaturan.js';
-import { ambilProgres, ambilSemuaPercobaan, ambilJurnal } from '../penyimpanan.js';
+import { ambilProgres, ambilSemuaPercobaan, ambilJurnal, ambilIdentitas } from '../penyimpanan.js';
 import { muatKonten } from './modul.js';
 import { bagianKelas } from './kelas.js';
 import { sungiBerkata } from '../components/maskot.js';
@@ -71,6 +72,7 @@ export function progres() {
     const benar = percobaan.filter((p) => p.benar).length;
     const kesalahan = ringkasKesalahan(percobaan);
     wadah.replaceChildren(kepala(),
+      FITUR_GURU ? null : kartuKirimHasil(),
       el('div', { class: 'kartu skor skor-progres' },
         el('span', { class: 'skor-ikon', 'aria-hidden': 'true' }, '⭐'),
         el('p', { class: 'skor-angka' }, `${benar} / ${percobaan.length}`),
@@ -137,9 +139,21 @@ export function pengaturan() {
           (v) => simpanPengaturan({ kurangiAnimasi: v === 'kurangi' }))),
       FITUR_GURU
         ? bagianKelas()
-        : el('section', { class: 'kartu' },
-          el('h2', {}, 'Data belajarmu'),
-          el('p', { class: 'redup' }, 'Kemajuan, jawaban, dan jurnal refleksimu tersimpan di HP ini saja. Data tidak dikirim ke mana pun.')));
+        : kartuIdentitas());
   });
+  return wadah;
+}
+
+/** Pengaturan (mode siswa): nama panggilan & kode kelas untuk berkas hasil. */
+function kartuIdentitas() {
+  const wadah = el('section', { class: 'kartu' });
+  const tampil = async () => {
+    const id = await ambilIdentitas();
+    wadah.replaceChildren(
+      el('h2', {}, 'Nama & kelas'),
+      el('p', { class: 'redup' }, 'Kemajuan, jawaban, dan jurnalmu tersimpan di HP ini. Data hanya sampai ke gurumu bila kamu menekan "Kirim hasilku" di Progres.'),
+      formIdentitas({ awal: id, onSimpan: () => tampil().then(() => wadah.append(el('p', { class: 'umpan umpan-benar' }, 'Tersimpan ✓'))) }));
+  };
+  tampil();
   return wadah;
 }

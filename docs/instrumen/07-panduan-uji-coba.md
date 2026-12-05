@@ -23,7 +23,7 @@
 
 | Pertemuan | Kegiatan | Waktu |
 |-----------|----------|-------|
-| 1 | Pengantar & persetujuan · **Pretest paket A** (40 menit) · instal aplikasi · gabung kelas (Pengaturan → Kelas) · M0 Siap-Siap · M1 | 80 menit |
+| 1 | Pengantar & persetujuan · **Pretest paket A** (40 menit) · instal aplikasi · isi nama & kode kelas (Pengaturan → Nama & kelas; mode khusus siswa) atau gabung kelas (mode guru) · M0 Siap-Siap · M1 | 80 menit |
 | 2 | M2 Garis Bilangan · M3 Tambah & Kurang | 80 menit |
 | 3 | M4 Kali & Bagi (termasuk Lab Garis Bilangan) — kuesioner beban kognitif muncul otomatis di akhir M4 | 80 menit |
 | 4 | M5 Bentuk Beragam · M6 Soal Cerita · **Posttest paket B** · angket 03 | 80 menit |
@@ -32,6 +32,16 @@
 **Peran guru/peneliti selama pembelajaran:** memfasilitasi, bukan menjelaskan ulang materi, agar dampak aplikasi dapat diukur. Catat bantuan yang diberikan di lembar observasi sederhana (siapa, kapan, tentang apa).
 
 ## 4. Pengumpulan Data dari Aplikasi
+
+### 4a. Mode khusus siswa (aplikasi di Netlify, tanpa server) — bawaan
+
+1. **Pertemuan 1:** tuliskan **kode kelas** di papan, mis. `IXA-P` (akhiran `-P` = skala beban kognitif Paas & Leppink ditampilkan; `-T` = tanpa Tanya Sungi, mis. untuk kelas kontrol; `-PT` = keduanya). Siswa mengisi **Pengaturan → Nama & kelas** sebelum mulai belajar.
+2. **Akhir setiap pertemuan:** siswa membuka **Progres → Kirim hasilku ke guru** → memilih WhatsApp/Drive (atau *Unduh berkas* lalu mengirimnya). Berkas bersifat kumulatif, jadi kiriman terakhir sudah memuat semua pertemuan sebelumnya.
+3. Guru/peneliti membuka **`<alamat aplikasi>/#/rekap`** (juga ada di halaman *Tentang*), memilih semua berkas sekaligus, lalu melihat tabel siswa, distribusi kesalahan, beban kognitif, dan jurnal refleksi. Tombol **Jawaban siswa (CSV)** dan **Beban kognitif (CSV)** menghasilkan berkas dengan kolom yang sama seperti ekspor dasbor guru.
+4. Bila siswa mengirim lebih dari sekali, rekap otomatis memakai **kiriman terbaru** dari perangkat yang sama.
+5. *Keterbatasan:* data hanya terkumpul bila siswa mengirim berkasnya; data hilang bila siswa menghapus data browser atau berganti HP sebelum mengirim; isi berkas secara teknis dapat diubah siswa. Catat sebagai keterbatasan penelitian.
+
+### 4b. Mode guru (server aktif, `VITE_FITUR_GURU=1`)
 
 1. Pastikan siswa menekan **Pengaturan → Kirim sekarang** di akhir setiap pertemuan, atau cukup buka aplikasi saat ada internet (sinkron berjalan otomatis).
 2. Di Dasbor Guru → kelas → **Ekspor data**:
@@ -46,6 +56,8 @@
 | Internet sekolah lambat | Siswa menginstal di rumah sehari sebelumnya; aplikasi tetap berjalan offline |
 | HP siswa tidak mendukung | Pinjamkan HP/laptop sekolah, atau siswa berpasangan (catat di observasi) |
 | Siswa lupa PIN | Siswa membuat akun baru dengan nama panggilan lain; catat padanannya |
+| (Mode siswa) Siswa lupa mengirim hasil | Ingatkan di awal pertemuan berikutnya; berkas kumulatif sehingga tidak ada data yang tertinggal selama HP & browser sama |
+| (Mode siswa) Siswa berganti HP/menghapus data browser | Data di HP lama tidak dapat dipulihkan; minta siswa mengirim hasil **sebelum** berganti HP; catat di lembar observasi |
 | Server mati | Data aman di HP siswa dan akan terkirim saat server aktif kembali |
 
 ## 6. Format Persetujuan

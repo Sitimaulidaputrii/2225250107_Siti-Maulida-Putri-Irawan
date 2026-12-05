@@ -24,6 +24,7 @@ export function tentang() {
     el('p', {}, 'Versi aplikasi: ', el('strong', {}, __VERSI_APLIKASI__)),
     el('p', {}, FITUR_GURU ? 'Server: ' : 'Tanya Sungi: ', status),
     FITUR_GURU ? null : el('p', { class: 'redup' }, 'Aplikasi ini untuk siswa. Kemajuan belajarmu tersimpan di perangkat ini saja.'),
+    FITUR_GURU ? null : el('p', { class: 'redup' }, 'Guru/peneliti: ', el('a', { href: '#/rekap' }, 'Rekap hasil siswa')),
   );
 }
 

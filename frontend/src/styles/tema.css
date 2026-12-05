@@ -653,3 +653,29 @@ body::before {
 /* Kata yang bisa ditandai (stabilo) di soal cerita: area sentuh lebih tinggi tanpa merusak alur teks */
 .kata { position: relative; }
 .kata::after { content: ''; position: absolute; inset: -7px -2px; }
+
+/* ============================================================ berkas hasil & rekap (mode siswa) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.form-identitas { display: grid; gap: 4px; }
+.form-identitas .tombol { margin-top: 4px; }
+.kirim-hasil .baris-tombol { margin: 8px 0 4px; }
+.zona-berkas {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 16px 0;
+  padding: 28px 16px;
+  border: 2px dashed var(--garis);
+  border-radius: var(--radius);
+  background: var(--permukaan-2);
+  text-align: center;
+  cursor: pointer;
+}
+.zona-berkas:hover, .zona-berkas.aktif, .zona-berkas:focus-within { border-color: var(--primer); }
+.zona-ikon { font-size: 2rem; }
+.daftar-galat { color: var(--cek); padding-left: 18px; }
+.rekap-angka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rekap-angka .kartu { margin: 8px 0; text-align: center; padding: 12px 8px; }
+.rekap-angka .skor-angka { font-size: 1.6rem; }
+.jurnal-siswa summary { cursor: pointer; font-weight: 800; }
+.rekap-kosongkan { margin-top: 18px; }

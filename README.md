@@ -17,6 +17,7 @@ Aplikasi web progresif (PWA) untuk siswa SMP mempelajari **Pertidaksamaan Linear
 - **Soal cerita 5 tahap**: Tandai (stabilo) → Misalkan → Model → Selesaikan → Tafsirkan.
 - **Tanya Sungi**, pendamping AI (Gemini): siswa bisa bertanya kapan saja. Sungi membimbing satu langkah tanpa membocorkan jawaban, tahu soal yang sedang dikerjakan, dan istirahat saat Cek Cepat. Aktif bila server diberi `GEMINI_API_KEY`.
 - **Latihan Bebas** (soal acak tanpa batas), **Progresku**, **Kartu Aturan** (tombol ?), dan **Pengaturan** (ukuran huruf, tema gelap, kurangi animasi).
+- **Kirim hasilku ke guru** (mode khusus siswa): berkas hasil dibagikan lewat WhatsApp/Drive; guru merekap semua berkas di **`#/rekap`** (tabel siswa, kesalahan E1–E8, beban kognitif, jurnal, ekspor CSV untuk `analisis_data.py`).
 - Tanpa email atau data pribadi. Bergabung ke kelas cukup dengan kode kelas, nama panggilan, dan PIN.
 
 **Untuk guru dan peneliti** *(nonaktif di mode khusus siswa; aktifkan dengan `VITE_FITUR_GURU=1` + server)*
