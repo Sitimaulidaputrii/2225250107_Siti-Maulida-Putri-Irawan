@@ -27,6 +27,10 @@ export async function panggil(jalur, { metode = 'GET', isi, token } = {}) {
     throw new GalatApi(0, 'Tidak dapat terhubung ke server. Periksa internetmu.');
   }
   if (!r.ok) {
+    // Bukan jawaban dari server API (mis. halaman 404 hosting statis): server belum tersambung
+    if (!(r.headers.get('content-type') ?? '').includes('application/json')) {
+      throw new GalatApi(503, 'Server aplikasi belum tersambung. Materi dan latihan tetap bisa dipakai; fitur kelas dan guru memerlukan server.');
+    }
     let pesan = `Terjadi kesalahan (${r.status}).`;
     try {
       const d = await r.json();

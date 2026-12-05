@@ -1,0 +1,26 @@
+# Deploy tampilan aplikasi (PWA) di Netlify — dokumen 10.
+# Netlify hanya menyajikan file statis; server Python (FastAPI) berjalan di tempat lain (mis. Render).
+# Permintaan /api/* diteruskan ke server itu lewat _redirects yang dibuat saat build dari variabel API_URL,
+# sehingga aplikasi tetap satu alamat (tanpa masalah CORS).
+[build]
+  base = "frontend"
+  command = "npm run build && node scripts/netlify-redirects.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Service worker & manifest harus selalu diperiksa ulang agar versi baru cepat sampai ke HP siswa
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

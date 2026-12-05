@@ -75,6 +75,23 @@ Hampir semua layanan hosting (Render, Railway, Fly.io, VPS) dapat menjalankan im
 
 **Basis data:** SQLite cukup untuk uji coba 1–2 kelas. Jika host tidak menyimpan file secara permanen (beberapa layanan gratis menghapus disk saat *restart*), gunakan PostgreSQL terkelola (mis. Neon, Supabase, atau PostgreSQL dari layanan host). Untuk PostgreSQL, tambahkan `psycopg[binary]` ke `backend/requirements.txt` dan isi `DATABASE_URL=postgresql+psycopg://user:sandi@host:5432/tandatepat`.
 
+### Langkah Deploy dengan Netlify (tampilan) + Render (server)
+
+Netlify hanya menyajikan file statis, jadi tidak dapat menjalankan FastAPI. Pembagiannya:
+
+| Bagian | Hosting | Isi |
+|---|---|---|
+| Aplikasi siswa (PWA) | **Netlify** | materi, contoh, latihan, Lab, progres: semuanya berjalan di perangkat, cepat, tidak pernah tertidur, dapat diinstal |
+| Server API + basis data | **Render + Neon** (langkah di bawah) | akun guru, kelas, dasbor, sinkron data, Tanya Sungi |
+
+Netlify meneruskan `/api/*` ke server Render (file `_redirects` dibuat otomatis saat build dari variabel **`API_URL`**), sehingga siswa hanya mengenal satu alamat dan tidak ada masalah CORS. Konfigurasi ada di `netlify.toml`.
+
+1. Daftar di https://netlify.com dengan akun GitHub → *Add new site* → *Import an existing project* → GitHub → pilih repositori ini. Pengaturan build terbaca dari `netlify.toml` (base `frontend`, publish `dist`). Klik *Deploy*.
+2. Setelah server Render aktif, buka *Site configuration* → *Environment variables* → tambah **`API_URL`** = alamat Render (mis. `https://ptlsv-space.onrender.com`) → *Deploys* → *Trigger deploy*.
+3. (Opsional) *Domain management* → ganti nama situs, mis. `ptlsv-space.netlify.app`.
+
+Tanpa `API_URL`, aplikasi tetap dapat dipakai untuk belajar; tombol Tanya Sungi otomatis tersembunyi dan dasbor guru menampilkan pesan bahwa server belum tersambung.
+
 ### Langkah Deploy yang Disarankan: Render + Neon (gratis)
 
 Render menjalankan aplikasi (dibangun dari `Dockerfile` sesuai `render.yaml`); Neon menyimpan data guru & siswa secara permanen (PostgreSQL). Penyimpanan file di Render gratis **tidak permanen**, jadi basis data **harus** di luar Render.

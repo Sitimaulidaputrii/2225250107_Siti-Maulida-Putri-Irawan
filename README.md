@@ -106,4 +106,6 @@ docker build -t ptlsv-space .
 docker run -p 8000:8000 -e SECRET_KEY="<acak>" -v ptlsv-space-data:/data ptlsv-space
 ```
 
+**Netlify + Render:** tampilan di Netlify (`netlify.toml`), server & basis data di Render + Neon (`render.yaml`). Langkah lengkap di dokumen 10.
+
 Agar dapat diinstal di HP, aplikasi harus diakses lewat **HTTPS**. Lihat [panduan deployment](docs/perencanaan/10-instalasi-dan-deployment.md).
